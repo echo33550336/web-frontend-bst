@@ -40,6 +40,7 @@
     var panelStepTitle = document.getElementById("panel-step-title");
     var statusEl = document.getElementById("status");
     var paramsBox = document.getElementById("params");
+    var vuePanel = null;
     var btnInsert = document.getElementById("btn-insert");
     var btnRegen = document.getElementById("btn-regen");
 
@@ -59,7 +60,7 @@
         renderStep(step);
       },
       onState: function (i, total, playing) {
-        statusEl.textContent = "第 " + (i + 1) + " / " + total + " 步" + (playing ? " · 播放中" : "");
+        setStatusText("第 " + (i + 1) + " / " + total + " 步" + (playing ? " · 播放中" : ""));
       },
     });
 
@@ -78,7 +79,7 @@
         state.baseRoot = state.root;
 
         applyTexts(data);
-        buildParams(data, paramsBox, state, onParamChange);
+        if (!mountVueParams(data)) buildParams(data, paramsBox, state, onParamChange);
         bindButtons();
         refreshPreview();
         updateInorder();
@@ -103,6 +104,27 @@
       setText("card-inorder-title", labels.inorder);
       setText("card-step-title", labels.step);
       setText("candidates-label", labels.candidates);
+    }
+
+    function mountVueParams(data) {
+      if (!global.D1Panel || !paramsBox) return false;
+      var defaults = {};
+      data.params.forEach(function (p) {
+        defaults[p.key] = p.default;
+      });
+      vuePanel = global.D1Panel.mount(paramsBox, onParamChange);
+      vuePanel.setParams(data.params, defaults);
+      return true;
+    }
+
+    function setStatusText(text) {
+      statusEl.textContent = text;
+      if (vuePanel) vuePanel.setStatus(text);
+    }
+
+    function setCandidateText(value) {
+      panelCandidates.textContent = String(value);
+      if (vuePanel) vuePanel.setCandidate(value);
     }
 
     function buildParams(data, box, st, onChange) {
@@ -247,23 +269,25 @@
         setTransportDisabled(true);
         draw(p.hops.length - 1, state.value, false);
         fillIntervalPanel(p.hops, p.hops.length - 1);
-        panelCandidates.textContent = String(countSlots(state.root, p.lo, p.hi));
+        setCandidateText(String(countSlots(state.root, p.lo, p.hi)));
         panelStepTitle.textContent = state.data ? state.data.labels.preview || "" : "";
         panelStep.textContent = state.data ? state.data.messages.duplicate : "这个值已经存在。";
-        statusEl.textContent = state.data ? state.data.messages.duplicate : "重复值不会插入";
+        setStatusText(state.data ? state.data.messages.duplicate : "重复值不会插入");
         return;
       }
       state.steps = buildSteps(state.baseRoot, state.value);
       draw(p.hops.length - 1, state.value, false);
       fillIntervalPanel(p.hops, p.hops.length - 1);
-      panelCandidates.textContent = String(countSlots(state.root, p.lo, p.hi));
+      setCandidateText(String(countSlots(state.root, p.lo, p.hi)));
       panelStepTitle.textContent = state.data ? state.data.labels.preview || "" : "";
       panelStep.textContent = state.data ? state.data.messages.dragHint : "";
       playback.setSteps(state.steps, true);
       setTransportDisabled(false);
-      statusEl.textContent = state.data
-        ? App.format(state.data.messages.preview, { count: state.steps.length })
-        : "预览中 · 共 " + state.steps.length + " 步";
+      setStatusText(
+        state.data
+          ? App.format(state.data.messages.preview, { count: state.steps.length })
+          : "预览中 · 共 " + state.steps.length + " 步"
+      );
     }
 
     /* ---- 步骤序列：设定 → 每跳一步 → 落到空位 → 挂接校验 ---- */
@@ -306,7 +330,7 @@
         state.root = insertNode(cloneTree(root), state.value);
         updateInorder();
         draw(-1, null, true);
-        panelCandidates.textContent = "0";
+        setCandidateText("0");
         setStepTitle("attach", { value: state.value });
         panelStep.textContent = App.format(d.steps.attach, {
           value: state.value,
@@ -318,7 +342,7 @@
       if (step.kind === "set") {
         draw(-1, state.value, false);
         fillIntervalPanel([], -1);
-        panelCandidates.textContent = String(countSlots(root, -Infinity, Infinity));
+        setCandidateText(String(countSlots(root, -Infinity, Infinity)));
         setStepTitle("set", { value: state.value });
         panelStep.textContent = App.format(d.steps.set, {
           value: state.value,
@@ -334,7 +358,7 @@
         fillIntervalPanel(p.hops, step.hop);
         var before = countSlots(root, h.lo, h.hi);
         var after = countSlots(root, h.nextLo, h.nextHi);
-        panelCandidates.textContent = String(after);
+        setCandidateText(String(after));
         setStepTitle("hop", { node: h.node.value });
         panelStep.textContent = App.format(d.steps.hop, {
           value: state.value,
@@ -352,7 +376,7 @@
       if (step.kind === "land") {
         draw(p.hops.length, state.value, false);
         fillIntervalPanel(p.hops, p.hops.length - 1);
-        panelCandidates.textContent = "1";
+        setCandidateText("1");
         setStepTitle("land", { value: state.value });
         panelStep.textContent = App.format(d.steps.land, { value: state.value });
       }

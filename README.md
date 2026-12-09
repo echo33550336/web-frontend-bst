@@ -78,10 +78,13 @@ web-frontend-bst/
 │  ├─ index.html           首页：三个难点的入口 + 学习进度
 │  ├─ d1.html / d2.html / d3.html
 │  ├─ css/style.css
+│  ├─ vendor/vue.global.prod.js  本地 Vue 3.5（无 CDN、无构建）
 │  └─ js/
 │     ├─ common.js         共用外壳：JSON 加载、播放控件、学习进度
+│     ├─ home-vue.js       首页 Vue 3 应用：难点卡片、开始按钮、学习进度
+│     ├─ d1-vue.js         难点 1 参数面板 Vue 组件
 │     ├─ tree.js           共用树模块：BST 纯函数 + 布局 + SVG 渲染
-│     ├─ d1.js             难点 1：参数驱动的插入路径探索
+│     ├─ d1.js             难点 1：参数驱动的插入路径探索（Vue 面板桥接）
 │     ├─ d2.js             难点 2：删除三情形快照推演 + A/B/C 判定
 │     └─ d3.js             难点 3：双画布同步插入 + 折线与统计
 ├─ data/
@@ -105,20 +108,20 @@ web-frontend-bst/
 
 `matrix/` 是一套独立的视觉对照版本：页面结构复制自 `src/`，并自带 `css/`、`js/`、`data/` 副本，部署时把 `matrix/` 单独作为站点根也能运行；视觉由 `matrix.css` 覆盖，另外接入了 Vue 3 首页与 d1 参数面板（见下节）。预览入口 `/matrix/index.html`，细节见 `matrix/README.md`；不引用它时删除整个目录即可，不影响正式版。
 
-## Vue 3 集成（matrix 展示版）
+## Vue 3 集成（src 正式版 + matrix 展示版）
 
-正式作业版 `src/` 仍是原生 HTML/CSS/JS；为课程“框架交流”检查，`matrix/` 展示版接入 Vue 3.5（本地 `vendor/vue.global.prod.js`，无 CDN、无构建步骤）：
+两套页面都接入了 Vue 3.5（本地 `vendor/vue.global.prod.js`，无 CDN、无构建步骤），用于 UI 状态与组件；树算法、SVG 渲染、播放状态机仍是原生 JS：
 
-- 首页 `matrix/index.html` + `matrix/js/home.js`：Vue 渲染三张难点卡片、开始按钮、学习进度；星云/启幕/转场保持原生。
-- 难点 1 `matrix/d1.html` + `matrix/js/d1-vue.js`：右侧参数面板改为 Vue 组件，滑块值用 `v-model.number`；候选数、播放状态由 `D1Panel` 的响应式 ref 驱动。
-- `matrix/js/d1.js` 只加桥接函数，树算法、SVG 渲染、播放状态机仍是原生；d2/d3 暂不迁移，作为“算法层与渲染层分离”的对照。
-- 入口与部署不变：`/matrix/index.html`；细节见 `matrix/README.md`。
+- 首页 `src/index.html` + `src/js/home-vue.js`：Vue 渲染三张难点卡片、开始按钮、学习进度；`matrix/index.html` 复用同一套做法。
+- 难点 1 `src/d1.html` + `src/js/d1-vue.js`：右侧参数面板改为 Vue 组件，滑块值用 `v-model.number`；候选数、播放状态由 `D1Panel` 的响应式 ref 驱动，`src/js/d1.js` 只加桥接函数，未加载 Vue 时自动回退原生面板。
+- d2/d3 暂不迁移，作为“算法层与渲染层分离”的对照；`matrix/` 同步接入，便于对照视觉主题。
+- 入口与部署不变：正式版 `/src/index.html`，展示版 `/matrix/index.html`；细节见 `matrix/README.md`。
 
 ## 三条设计约束
 
 1. **知识内容与代码分离**：所有讲解文字、步骤说明、参数定义、A/B/C 选项、结论模板都在 `data/*.json`。改文案只改 JSON，不碰 JS。
 2. **三个难点的交互互相独立**：`d1.js` / `d2.js` / `d3.js` 各自负责一页；只共用 `common.js`（JSON 加载、播放控件、学习进度）、`tree.js`（BST 纯函数、布局、渲染器）与 `style.css`（共享版式；每页另有少量页内样式），改一页不影响另外两页。
-3. **src 零构建、零运行时依赖；matrix 展示版除外**：正式版 `src/` 是原生 ES5 + SVG + `fetch`，`tools/serve.js` 零依赖；`matrix/` 为课程框架检查额外引入本地 Vue 3（无 CDN、无构建），只用于首页与 d1 参数面板。克隆后 `npm install` 只装测试用的 jsdom。
+3. **零构建、零 CDN**：正式版 `src/` 与展示版 `matrix/` 都是静态 HTML/CSS/JS，Vue 3 用本地 `vendor/` 文件、无构建；`tools/serve.js` 零依赖。克隆后 `npm install` 只装测试用的 jsdom。
 
 ## 当前进度（第 12—16 周）
 
@@ -132,9 +135,10 @@ web-frontend-bst/
 - [x] 三页串成一条学习路径的期末演示脚本（`docs/演示脚本.md`，含分镜与备用方案）与期末报告（`docs/期末报告.md`）
 - [x] 折线读数切换（树高 / 平均查找步数 / 最坏查找步数，仍由 JSON 配置）
 - [x] Lighthouse 体检（移动模拟）：首页 100/100/100/100（CLS 0，FCP/LCP 0.9s），d1 99/100/100/100（CLS 0.063），d2 97/100/100/100（CLS 0.107），d3 99/100/100/100（CLS 0.05）；报告在 `docs/img/lh-*.report.json`，截图在 `docs/img/`
+- [x] Vue 3 接入 src 正式版与 matrix 展示版：首页卡片/开始按钮/学习进度、d1 参数面板；d2/d3 与树算法保持原生，作为“UI 组件层 + 算法渲染层”对照
 - [x] 部署到 GitHub Pages：https://echo33550336.github.io/web-frontend-bst/ （Gitee Pages 已不可用，已切换托管；GitHub 推送后约 1 分钟自动发布）
 
-站点体积约 172 KiB（`src/` 156.4 KB + `data/` 19.9 KB），无构建、无运行时依赖。`npm run bench` 可复现关键路径的 Node 基准（最慢项为 2000 次树查找合计约 0.98 ms，远低于一帧 16.7 ms）。
+站点体积约 220 KiB（含本地 Vue 3 运行时），无构建、无 CDN。`npm run bench` 可复现关键路径的 Node 基准（最慢项为 2000 次树查找合计约 0.98 ms，远低于一帧 16.7 ms）。
 
 ## 测试
 
