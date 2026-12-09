@@ -6,11 +6,27 @@
 (function (global) {
   "use strict";
 
-  /** 读取 data/ 下的 JSON。所有知识内容都必须从这里来，页面里不写死文案。 */
+  /** 读取 data/ 下的 JSON。所有知识内容都必须从这里来，页面里不写死文案。
+   *  HTTP 下正常 fetch；直接双击 file:// 时浏览器会拦截 fetch，于是回退到
+   *  data/bundle.js 预先内联的同一份数据，保证教师机没有 Python/Node 也能演示。
+   */
+  function bundledJSON(path) {
+    const key = String(path).split(/[\\/]/).pop().replace(/\.json$/i, "");
+    const all = global.__BST_DATA__;
+    if (!all || !Object.prototype.hasOwnProperty.call(all, key)) return null;
+    return JSON.parse(JSON.stringify(all[key]));
+  }
+
   async function loadJSON(path) {
-    const res = await fetch(path, { cache: "no-store" });
-    if (!res.ok) throw new Error("载入 " + path + " 失败：" + res.status);
-    return res.json();
+    try {
+      const res = await fetch(path, { cache: "no-store" });
+      if (!res.ok) throw new Error("载入 " + path + " 失败：" + res.status);
+      return await res.json();
+    } catch (err) {
+      const bundled = bundledJSON(path);
+      if (bundled) return bundled;
+      throw err;
+    }
   }
 
   /** 极简 DOM 构造器 */

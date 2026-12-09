@@ -14,7 +14,9 @@
 
 ## 怎么跑起来
 
-不能直接双击打开（浏览器会拦截 `fetch` 读取 `data/*.json`）。在仓库根目录起一个静态服务器：
+推荐用本地服务器；正式版 `src/` 必须通过 HTTP 访问（浏览器会拦截 `fetch` 读取 `data/*.json`）。展示版已内置离线数据，教师机没有 Python/Node 时可直接双击 `matrix/index.html`（或根目录 `index.html`，`file://` 下自动进展示版）。
+
+在仓库根目录起静态服务器：
 
 ```bash
 npm run serve                       # Node：/ 指向 /src/index.html
@@ -29,6 +31,8 @@ python tools/serve.py 8000          # 或 npm run serve:py
 #   浏览器入口：http://127.0.0.1:8000/matrix/index.html
 #   正式作业版：http://127.0.0.1:8000/src/index.html
 ```
+
+离线数据由 `tools/build-bundle.js` 生成到 `data/bundle.js` 与 `matrix/data/bundle.js`；改完 `data/*.json` 后运行 `npm run bundle`。
 
 `tools/serve.py` 只用 Python 标准库（`http.server`），不装任何包；`/` 默认跳到 `matrix/index.html` 展示版，正式作业版仍在 `/src/index.html`。两个服务器都带正确 MIME 与 `Cache-Control: no-store`，改完文件刷新即可。VS Code 的配置在 `.vscode/`（任务、调试、推荐扩展）；如果本机 `python` 命令指向 Microsoft Store 别名，直接用 VS Code 任务即可，它会按 `.vscode/settings.json` 里的解释器路径启动。
 
@@ -64,6 +68,7 @@ web-frontend-bst/
 ├─ tools/
 │  ├─ serve.js             零依赖静态服务器（npm run serve）
 │  ├─ serve.py             本地 HTTP 服务器（python tools/serve.py）
+│  ├─ build-bundle.js      生成 file:// 离线数据包（npm run bundle）
 │  └─ bench.js              Node 基准脚本（npm run bench）
 ├─ .vscode/
 │  ├─ tasks.json           Ctrl+Shift+B 本地预览 / 测试
@@ -93,7 +98,7 @@ web-frontend-bst/
 │  ├─ js/home.js           Vue 3 首页应用
 │  ├─ js/d1-vue.js         d1 参数面板 Vue 组件
 │  ├─ vendor/              本地 Vue 3.5 全局构建
-│  ├─ css/ js/ data/       src/css、src/js 与 data/ 的副本
+│  ├─ css/ js/ data/       src/css、src/js 与 data/ 的副本（含离线 bundle）
 │  └─ img/                 皮肤预览截图
 └─ assets/
 ```

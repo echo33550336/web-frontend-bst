@@ -79,3 +79,15 @@ matrix/
 - `matrix/js/d1.js`：只增加 `D1Panel` 桥接和 `setCandidate/setStatusText`；树的算法、SVG 渲染、播放状态机仍保持原生。
 - `matrix/d2.html`、`matrix/d3.html`：暂不引入 Vue，作为“算法层与渲染层分离”的对照；后续可按同样方式渐进迁移。
 - 运行方式不变：`python tools/serve.py 8000 --open`，打开 `/matrix/index.html`。
+
+## 离线双击演示（教师机没有 Python/Node）
+
+`matrix/data/bundle.js` 内联了 d1/d2/d3 三份 JSON；`common.js` 在 `fetch` 失败时自动回退读取它。因此直接双击 `matrix/index.html` 即可演示，不需要起服务器；根目录 `index.html` 在 `file://` 下也会自动跳到展示版。
+
+改完 `data/*.json` 或 `matrix/data/*.json` 后运行：
+
+```bash
+npm run bundle
+```
+
+再提交生成的 `data/bundle.js` 与 `matrix/data/bundle.js`。

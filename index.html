@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>二叉搜索树：有序性是怎么被维护的</title>
-  <meta http-equiv="refresh" content="0; url=src/index.html">
   <link rel="canonical" href="src/index.html">
   <style>
     body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f6f7f9; color: #14181f; }
@@ -15,11 +14,13 @@
 <body>
   <div class="wrap">
     <h1>二叉搜索树：有序性是怎么被维护的</h1>
-    <p>正在进入首页……如果没有自动跳转，<a href="src/index.html">点这里打开</a>。</p>
-    <p>本站是纯静态页面，线上由 GitHub Pages 托管；本地预览请从仓库根目录运行 <code>npm run serve</code>（直接双击 HTML 无法读取 <code>data/*.json</code>）。</p>
+    <p>正在进入首页……如果没有自动跳转，<a href="src/index.html">打开正式版</a> 或 <a href="matrix/index.html">打开展示版</a>。</p>
+    <p>线上由 GitHub Pages 托管；本地正式版建议运行 <code>npm run serve</code>。展示版已内置离线数据，直接双击 <code>matrix/index.html</code> 也能演示。</p>
   </div>
   <script>
-    window.location.replace("src/index.html");
+    // 教师机没有 Python/Node 时，直接双击仓库根目录的 index.html：
+    // file:// 下进入自带离线数据的展示版；线上仍进入正式版。
+    window.location.replace(location.protocol === "file:" ? "matrix/index.html" : "src/index.html");
   </script>
 </body>
 </html>
