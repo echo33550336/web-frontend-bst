@@ -243,7 +243,7 @@
 
       if (appear > 0.65) {
         ctx.fillStyle = "rgba(238,233,255,0.92)";
-        ctx.font = "600 11px ui-monospace, SFMono-Regular, Consolas, monospace";
+        ctx.font = "600 11px 宋体, SimSun, serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(String(n.v), n.x, n.y + 0.5);

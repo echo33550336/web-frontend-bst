@@ -393,3 +393,8 @@ button.primary:hover { background: var(--accent-strong); border-color: var(--acc
 }
 
 .error { color: #a12; font-weight: 600; }
+
+/* 统一宋体（课程展示与正式版保持一致） */
+html, body, body *, body *::before, body *::after {
+  font-family: "宋体", "SimSun", "Songti SC", "STSong", "STSongti", serif !important;
+}

@@ -3537,3 +3537,59 @@ body.matrix .intro-cracks {
   font-size: 13px;
   letter-spacing: .02em;
 }
+
+/* 2026-12-09 性能与观感：转场降负、玻璃更透更亮、全站宋体 */
+body.matrix .aurora { animation: none !important; }
+body.matrix .stage-panel {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: transform 0.82s cubic-bezier(0.22, 0.8, 0.18, 1) !important;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+body.matrix .stage-intro.is-open .stage-panel-left,
+body.matrix .stage-intro.is-open .stage-panel-right {
+  filter: none !important;
+}
+body.matrix .stage-intro.is-open .tarot-stage { filter: none !important; }
+body.matrix .tarot-card,
+body.matrix .tarot-face { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* 玻璃：减少每个 SVG 的滤镜层，整组统一提亮，内部更透、棱边更白 */
+body.matrix .intro-shards {
+  mix-blend-mode: screen;
+  filter: brightness(1.3) contrast(1.06) drop-shadow(0 0 9px rgba(205, 246, 255, 0.5)) !important;
+  will-change: filter;
+}
+body.matrix svg.intro-shard {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  will-change: transform, opacity;
+}
+body.matrix .intro-cracks { filter: drop-shadow(0 0 2px rgba(230, 252, 255, 0.6)) !important; }
+
+/* 用户要求：所有可见文字统一宋体 */
+html, body, body * , body *::before, body *::after {
+  font-family: "宋体", "SimSun", "Songti SC", "STSong", "STSongti", serif !important;
+}
+body.matrix .intro-shards { filter: brightness(1.24) contrast(1.04) drop-shadow(0 0 8px rgba(205, 246, 255, 0.46)) !important; }
+/* 宋体字宽变大后，顶部导航需要重新留出间距 */
+body.matrix .topbar { gap: 18px; }
+body.matrix .topbar a { margin: 0; }
+/* 转场去重：不再同时跑 View Transition + 页面入场 + 卡片入场三层动画 */
+@view-transition { navigation: none; }
+body.matrix .wrap { animation: page-enter 240ms ease-out both; }
+body.matrix .cards > *,
+body.matrix .layout > * { animation: card-rise 300ms ease-out both; }
+body.matrix .cards > *:nth-child(2),
+body.matrix .layout > *:nth-child(2) { animation-delay: 35ms; }
+body.matrix .cards > *:nth-child(3) { animation-delay: 70ms; }
+/* 转场性能：去掉覆盖全屏的动态 filter，玻璃亮度靠白色棱边与 screen 混合 */
+body.matrix .intro-shards { filter: none !important; }
+/* 玻璃碎片保持高亮更久，补足去掉滤镜后的亮度 */
+@keyframes introShardFly {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(0deg) scale(1.14); }
+  10% { opacity: 0.96; }
+  58% { opacity: 0.84; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rot)) scale(0.5); }
+}

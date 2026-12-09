@@ -78,10 +78,10 @@
     '<stop offset="1" stop-color="#fff3b0" stop-opacity="0.48"/>' +
     "</linearGradient>" +
     '<linearGradient id="glass-clear" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0" stop-color="#ffffff" stop-opacity="0.68"/>' +
-    '<stop offset="0.38" stop-color="#e8fbff" stop-opacity="0.3"/>' +
-    '<stop offset="0.72" stop-color="#ffffff" stop-opacity="0.1"/>' +
-    '<stop offset="1" stop-color="#bdefff" stop-opacity="0.24"/>' +
+    '<stop offset="0" stop-color="#ffffff" stop-opacity="0.52"/>' +
+    '<stop offset="0.36" stop-color="#f2feff" stop-opacity="0.22"/>' +
+    '<stop offset="0.7" stop-color="#ffffff" stop-opacity="0.06"/>' +
+    '<stop offset="1" stop-color="#d9f8ff" stop-opacity="0.16"/>' +
     "</linearGradient>" +
     '<linearGradient id="glass-edge" x1="0" y1="0" x2="1" y2="1">' +
     '<stop offset="0" stop-color="#ffffff"/>' +
@@ -166,8 +166,8 @@
       poly.setAttribute("points", shapes[i % shapes.length]);
       poly.setAttribute("fill", "url(#glass-clear)");
       poly.setAttribute("stroke", "url(#glass-edge)");
-      poly.setAttribute("stroke-width", (large ? 1.5 : 1.25));
-      poly.setAttribute("stroke-opacity", "0.92");
+      poly.setAttribute("stroke-width", (large ? 1.45 : 1.2));
+      poly.setAttribute("stroke-opacity", "1");
       svg.appendChild(poly);
       var verts = shapes[i % shapes.length].split(" ").map(function (pair) { return pair.split(","); });
       var v1 = verts[Math.floor(Math.random() * verts.length)];
@@ -175,20 +175,20 @@
       var facet = document.createElementNS(NS, "polyline");
       facet.setAttribute("points", v1.join(",") + " 50,50 " + v2.join(","));
       facet.setAttribute("fill", "none");
-      facet.setAttribute("stroke", "rgba(255, 255, 255, 0.82)");
-      facet.setAttribute("stroke-width", "0.55");
+      facet.setAttribute("stroke", "rgba(255, 255, 255, 0.9)");
+      facet.setAttribute("stroke-width", "0.6");
       svg.appendChild(facet);
       var glint = document.createElementNS(NS, "polyline");
       glint.setAttribute("points", v1.join(",") + " " + v2.join(","));
       glint.setAttribute("fill", "none");
-      glint.setAttribute("stroke", "rgba(228, 250, 255, 0.62)");
-      glint.setAttribute("stroke-width", "0.7");
+      glint.setAttribute("stroke", "rgba(255, 255, 255, 0.92)");
+      glint.setAttribute("stroke-width", "1");
       svg.appendChild(glint);
-      poly.setAttribute("fill-opacity", (0.58 + Math.random() * 0.18).toFixed(2));
+      poly.setAttribute("fill-opacity", (0.48 + Math.random() * 0.16).toFixed(2));
       poly.setAttribute("opacity", "1");
       frag.appendChild(svg);
     }
-    for (var s = 0; s < 46; s++) {
+    for (var s = 0; s < 28; s++) {
       var a = Math.random() * Math.PI * 2;
       var d = 120 + Math.random() * 520;
       var spark = document.createElement("i");
@@ -356,6 +356,7 @@
   window.addEventListener("wheel", begin, { passive: true });
   window.addEventListener("touchstart", begin, { passive: true });
 })();
+
 
 
 
