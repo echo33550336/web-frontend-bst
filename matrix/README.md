@@ -68,3 +68,14 @@ matrix/
 
 
 
+
+## Vue 3 集成（2026-12）
+
+为了让老师检查“项目里真的用了框架”，展示版在**不改正式版 `src/`** 的前提下接入 Vue 3.5：
+
+- `matrix/vendor/vue.global.prod.js`：本地 Vue 3 全局构建，无 CDN、无构建步骤。
+- `matrix/index.html` + `matrix/js/home.js`：首页是一个 Vue 应用；三张难点卡片、开始按钮、学习进度由 Vue 渲染，星云/启幕/转场仍由原生脚本负责。
+- `matrix/d1.html` + `matrix/js/d1-vue.js`：d1 右侧参数面板是 Vue 组件；滑块值用 `v-model.number`，候选位置和播放状态由 `D1Panel` 的响应式 `ref` 驱动，再同步回原有状态带。
+- `matrix/js/d1.js`：只增加 `D1Panel` 桥接和 `setCandidate/setStatusText`；树的算法、SVG 渲染、播放状态机仍保持原生。
+- `matrix/d2.html`、`matrix/d3.html`：暂不引入 Vue，作为“算法层与渲染层分离”的对照；后续可按同样方式渐进迁移。
+- 运行方式不变：`python tools/serve.py 8000 --open`，打开 `/matrix/index.html`。

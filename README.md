@@ -17,13 +17,20 @@
 不能直接双击打开（浏览器会拦截 `fetch` 读取 `data/*.json`）。在仓库根目录起一个静态服务器：
 
 ```bash
-npm run serve                 # 推荐：零依赖 Node 服务器（node tools/serve.js）
-# 或者：
-python -m http.server 8000    # 等价于 npm run serve:py
-# 然后访问 http://localhost:8000/src/index.html
+npm run serve                       # Node：/ 指向 /src/index.html
+python tools/serve.py 8000 --open   # Python：/ 指向 /matrix/index.html，并自动开浏览器
+
+# 不想自动开浏览器：
+python tools/serve.py 8000          # 或 npm run serve:py
+
+# VS Code：
+#   Ctrl+Shift+B → 「本地预览：Python HTTP（自动打开）」
+#   或「运行和调试」→「Python: 本地 HTTP 预览」
+#   浏览器入口：http://127.0.0.1:8000/matrix/index.html
+#   正式作业版：http://127.0.0.1:8000/src/index.html
 ```
 
-`tools/serve.js` 只做三件事：按路径读文件、给正确的 MIME、把 `/` 指到 `src/index.html`；不依赖任何 npm 包，也不需要构建。
+`tools/serve.py` 只用 Python 标准库（`http.server`），不装任何包；`/` 默认跳到 `matrix/index.html` 展示版，正式作业版仍在 `/src/index.html`。两个服务器都带正确 MIME 与 `Cache-Control: no-store`，改完文件刷新即可。VS Code 的配置在 `.vscode/`（任务、调试、推荐扩展）；如果本机 `python` 命令指向 Microsoft Store 别名，直接用 VS Code 任务即可，它会按 `.vscode/settings.json` 里的解释器路径启动。
 
 ## 部署（GitHub Pages，已上线）
 
@@ -38,7 +45,7 @@ Gitee Pages 已不可用，站点改为 GitHub Pages 托管，线上地址：
 3. 根目录 `index.html` 会自动跳转到 `src/index.html`；也可以直接访问 `.../web-frontend-bst/src/index.html`。
 4. 之后每次 `git push`，GitHub Pages 会在约 1 分钟内自动重新发布，不需要手动点「更新」。
 
-> Gitee 仓库继续作为代码镜像保留；本地开发用 `npm run serve` 预览，与线上行为一致。
+> Gitee 仓库继续作为代码镜像保留；本地开发用 `npm run serve` 或 `python tools/serve.py` 预览，与线上行为一致。
 
 ## 目录结构
 
@@ -56,7 +63,12 @@ web-frontend-bst/
 │  └─ img/                  截图与 Lighthouse 报告（home/d1/d2/d3、移动端与折线）
 ├─ tools/
 │  ├─ serve.js             零依赖静态服务器（npm run serve）
+│  ├─ serve.py             本地 HTTP 服务器（python tools/serve.py）
 │  └─ bench.js              Node 基准脚本（npm run bench）
+├─ .vscode/
+│  ├─ tasks.json           Ctrl+Shift+B 本地预览 / 测试
+│  ├─ launch.json          Python 调试配置
+│  └─ extensions.json      推荐 Python 扩展
 ├─ src/
 │  ├─ index.html           首页：三个难点的入口 + 学习进度
 │  ├─ d1.html / d2.html / d3.html
@@ -75,21 +87,33 @@ web-frontend-bst/
 │  ├─ d1.test.js / d2.test.js / d3.test.js
 │  ├─ tree.test.js
 │  └─ mount*.smoke.js
-├─ matrix/                 黑客帝国风格对照皮肤（自包含副本，仅视觉层不同）
+├─ matrix/                 展示版：自包含副本，视觉主题 + Vue 3 首页/d1 参数面板
 │  ├─ index.html / d1.html / d2.html / d3.html
 │  ├─ matrix.css           主题覆盖层（纯 CSS 极光背景）
+│  ├─ js/home.js           Vue 3 首页应用
+│  ├─ js/d1-vue.js         d1 参数面板 Vue 组件
+│  ├─ vendor/              本地 Vue 3.5 全局构建
 │  ├─ css/ js/ data/       src/css、src/js 与 data/ 的副本
 │  └─ img/                 皮肤预览截图
 └─ assets/
 ```
 
-`matrix/` 是一套独立的视觉对照版本：页面结构复制自 `src/`，并自带 `css/`、`js/`、`data/` 副本，部署时把 `matrix/` 单独作为站点根也能运行；只通过 `matrix.css` 覆盖配色、字体与背景。预览入口 `/matrix/index.html`，细节见 `matrix/README.md`；不引用它时删除整个目录即可，不影响正式版。
+`matrix/` 是一套独立的视觉对照版本：页面结构复制自 `src/`，并自带 `css/`、`js/`、`data/` 副本，部署时把 `matrix/` 单独作为站点根也能运行；视觉由 `matrix.css` 覆盖，另外接入了 Vue 3 首页与 d1 参数面板（见下节）。预览入口 `/matrix/index.html`，细节见 `matrix/README.md`；不引用它时删除整个目录即可，不影响正式版。
+
+## Vue 3 集成（matrix 展示版）
+
+正式作业版 `src/` 仍是原生 HTML/CSS/JS；为课程“框架交流”检查，`matrix/` 展示版接入 Vue 3.5（本地 `vendor/vue.global.prod.js`，无 CDN、无构建步骤）：
+
+- 首页 `matrix/index.html` + `matrix/js/home.js`：Vue 渲染三张难点卡片、开始按钮、学习进度；星云/启幕/转场保持原生。
+- 难点 1 `matrix/d1.html` + `matrix/js/d1-vue.js`：右侧参数面板改为 Vue 组件，滑块值用 `v-model.number`；候选数、播放状态由 `D1Panel` 的响应式 ref 驱动。
+- `matrix/js/d1.js` 只加桥接函数，树算法、SVG 渲染、播放状态机仍是原生；d2/d3 暂不迁移，作为“算法层与渲染层分离”的对照。
+- 入口与部署不变：`/matrix/index.html`；细节见 `matrix/README.md`。
 
 ## 三条设计约束
 
 1. **知识内容与代码分离**：所有讲解文字、步骤说明、参数定义、A/B/C 选项、结论模板都在 `data/*.json`。改文案只改 JSON，不碰 JS。
 2. **三个难点的交互互相独立**：`d1.js` / `d2.js` / `d3.js` 各自负责一页；只共用 `common.js`（JSON 加载、播放控件、学习进度）、`tree.js`（BST 纯函数、布局、渲染器）与 `style.css`（共享版式；每页另有少量页内样式），改一页不影响另外两页。
-3. **无构建、零运行时依赖**：原生 ES5 + SVG + `fetch`，`tools/serve.js` 也是零依赖的；克隆后 `npm install` 只装测试用的 jsdom。
+3. **src 零构建、零运行时依赖；matrix 展示版除外**：正式版 `src/` 是原生 ES5 + SVG + `fetch`，`tools/serve.js` 零依赖；`matrix/` 为课程框架检查额外引入本地 Vue 3（无 CDN、无构建），只用于首页与 d1 参数面板。克隆后 `npm install` 只装测试用的 jsdom。
 
 ## 当前进度（第 12—16 周）
 

@@ -11,3 +11,7 @@ package-lock.json
 Thumbs.db
 .vscode/
 .idea/
+
+# Python 本地服务器缓存
+__pycache__/
+*.pyc

@@ -3526,3 +3526,14 @@ body.matrix svg.intro-shard {
 body.matrix .intro-cracks {
   filter: drop-shadow(0 0 3px rgba(210, 248, 255, 0.55));
 }
+
+/* Vue 3 集成：模板挂载前隐藏 mustache，避免闪烁 */
+[v-cloak] { display: none !important; }
+
+/* 首页页脚的框架说明 */
+.site-footer .tech-note {
+  margin-left: auto;
+  color: var(--muted, #8a8b99);
+  font-size: 13px;
+  letter-spacing: .02em;
+}

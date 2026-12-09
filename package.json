@@ -9,7 +9,7 @@
     "test:all": "npm test && npm run smoke",
     "bench": "node tools/bench.js",
     "serve": "node tools/serve.js",
-    "serve:py": "python -m http.server 8000"
+    "serve:py": "python tools/serve.py"
   },
   "devDependencies": {
     "jsdom": "^30.1.3"
