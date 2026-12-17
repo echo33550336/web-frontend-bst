@@ -15,3 +15,7 @@ Thumbs.db
 # Python 本地服务器缓存
 __pycache__/
 *.pyc
+
+# 讲稿仅本地使用，不纳入仓库
+docs/框架交流讲稿*.md
+docs/框架交流讲稿*.pdf
