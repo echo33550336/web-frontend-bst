@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同一棵 BST，两种渲染路径 · D3 data join 对比</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">WEB 前端开发 · 第 15 周框架交流 · 第 2 组</p>
+    <h1>同一棵 BST，两种渲染路径</h1>
+    <p class="lede">
+      左边是原生 SVG：每次操作清空、重新创建节点和连线。右边是 D3.js 的 data join：
+      数据变化后只处理 enter / update / exit，节点和连线自己走到新位置。
+    </p>
+    <div class="tags">
+      <span>D3.js 7.9</span>
+      <span>BST 树可视化</span>
+      <span>data join</span>
+      <span>原生 SVG 对照</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="操作区">
+      <label class="field">
+        <span>节点值</span>
+        <input id="value-input" type="number" min="1" max="99" step="1" value="35">
+      </label>
+      <button id="btn-insert" class="btn primary" type="button">插入</button>
+      <button id="btn-delete" class="btn" type="button">删除</button>
+      <button id="btn-random" class="btn" type="button">随机插入</button>
+      <button id="btn-reset" class="btn ghost" type="button">重置</button>
+      <p id="status" class="status" aria-live="polite">初始树：50 / 30 / 70 / 20 / 40 / 60 / 80 / 65。点节点可高亮根到该节点的路径。</p>
+    </section>
+
+    <section class="arena">
+      <article class="panel native">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker"><span class="dot"></span>原生 SVG · before</p>
+            <h2>清空，再整棵重建</h2>
+          </div>
+          <span class="pill">手动 DOM</span>
+        </div>
+        <svg id="native-svg" viewBox="0 0 560 360" role="img" aria-label="原生 SVG 渲染的二叉搜索树"></svg>
+        <p class="panel-note" id="native-note">每次操作：清空 SVG → 遍历节点和边 → 重新创建所有元素。</p>
+      </article>
+
+      <article class="panel d3">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker"><span class="dot"></span>D3.js · after</p>
+            <h2>数据 join，增量更新</h2>
+          </div>
+          <span class="pill accent">data join</span>
+        </div>
+        <svg id="d3-svg" viewBox="0 0 560 360" role="img" aria-label="D3 data join 渲染的二叉搜索树">
+          <g class="plot"></g>
+        </svg>
+        <p class="panel-note" id="d3-note">每次操作：<b>enter</b> 新节点 / <b>update</b> 已有节点 / <b>exit</b> 被删节点，其余元素保留。</p>
+      </article>
+    </section>
+
+    <section class="bottom">
+      <div class="stats" aria-label="当前树统计">
+        <div><span class="stat-label">节点数</span><b id="stat-count">8</b></div>
+        <div><span class="stat-label">树高</span><b id="stat-height">4</b></div>
+        <div><span class="stat-label">选中</span><b id="stat-selected">—</b></div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-head">
+          <h2>同一个操作，差在哪</h2>
+          <p>两棵树共用同一份 BST 数据与布局函数，只替换“数据 → DOM”这一段。</p>
+        </div>
+        <table>
+          <thead>
+            <tr><th>关注点</th><th>原生 SVG</th><th>D3 data join</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>更新方式</td><td>整体清空、重建</td><td>按数据键匹配，增量更新</td></tr>
+            <tr><td>新增节点</td><td>手动 createElementNS</td><td>enter 选择集</td></tr>
+            <tr><td>删除节点</td><td>随整次重绘消失</td><td>exit 选择集 + 过渡</td></tr>
+            <tr><td>移动节点</td><td>新元素直接落在新位置</td><td>同一元素 transition 过去</td></tr>
+            <tr><td>适合</td><td>小规模、完全可控</td><td>数据频繁变化、需要过渡</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-card">
+          <p class="code-label">原生：整棵重建</p>
+          <pre><code>svg.innerHTML = "";
+
+nodes.forEach(function (n) {
+  var c = document.createElementNS(NS, "circle");
+  c.setAttribute("cx", n.x);
+  c.setAttribute("cy", n.y);
+  svg.appendChild(c);
+});</code></pre>
+        </div>
+        <div class="code-card">
+          <p class="code-label">D3：数据驱动更新</p>
+          <pre><code>g.selectAll("g.node")
+ .data(nodes, function (d) { return d.value; })
+ .join(
+   enter =&gt; enter.append("g").call(drawNode),
+   update =&gt; update,
+   exit =&gt; exit.transition().remove()
+ )
+ .transition()
+ .attr("transform", position);</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>第 2 组 · 图/树结构可视化专项</span>
+    <span>演示代码：week15frame/ · 本地 D3，无 CDN、无构建</span>
+  </footer>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
