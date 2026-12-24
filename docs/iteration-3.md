@@ -13,7 +13,7 @@
 | 真实接入框架，而不是只在 README 里写 Vue | 达成：首页卡片/进度/开始按钮、d1 的参数面板由 Vue 3 组件驱动；算法、树布局与 SVG 绘制保留原生 JS，并在 `finalProj/` 与 `matrix/` 中都接上 |
 | 展示视觉（对照稿） | 达成：`matrix/` 的冷紫玻璃 + 宋体视觉；启幕包含翻牌、冰白透明玻璃棱片、星芒、裂纹与 Web Audio 音效；已复制到 `finalProj/matrix/` 作为展示版，个人网站首页提供“特效展示版”入口 |
 | 教师机无服务器演示 | 达成：`finalProj/src` 与 `week15frame` 都能直接双击打开；数据由 `data/bundle.js` 同步加载，无 `fetch` CORS 问题 |
-| 部署与交付 | 达成：`finalProj/` 包含 `src`、`data`、`docs`（期末报告与演示脚本）、`matrix/` 展示版与跳转首页；个人网站根 `index.html` 保留原作业索引并在顶部新增结项项目介绍与入口，点击进入 `finalProj/`；GitHub Pages 作为备份 |
+| 部署与交付 | 达成：`finalProj/` 包含 `src`、`data`、`docs`（期末报告与演示脚本）、`matrix/` 展示版与跳转首页，默认入口为特效展示版 `matrix/`；个人网站根 `index.html` 保留原作业索引并在顶部新增结项项目介绍与入口，主按钮直达特效展示版；GitHub Pages 作为备份 |
 | 结项文档与演示视频 | 达成：本报告；`docs/迭代3成果演示.mp4`（3 分钟内） |
 
 ## 2. 本迭代主要改动
@@ -75,10 +75,11 @@ finalProj/
 
 ## 5. 部署与访问
 
-- 个人网站根入口：http://202.112.195.45/space/202511691815/index.html（原作业索引内容保留，顶部新增“本学期结项项目”介绍与“进入结项项目前端”入口）
-- 项目前端地址：http://202.112.195.45/space/202511691815/finalProj/
-- 特效展示版（翻牌启幕、玻璃与星云视觉）：http://202.112.195.45/space/202511691815/finalProj/matrix/index.html
-- 个人网站首页的项目介绍里也直接提供“特效展示版”入口
+- 个人网站根入口：http://202.112.195.45/space/202511691815/index.html（原作业索引内容保留，顶部新增“本学期结项项目”介绍，主按钮直达特效展示版）
+- 项目默认入口（特效展示版）：http://202.112.195.45/space/202511691815/finalProj/ （自动进入 `matrix/index.html`）
+- 特效展示版直达（翻牌启幕、玻璃与星云视觉）：http://202.112.195.45/space/202511691815/finalProj/matrix/index.html
+- 正式版（浅色、src）：http://202.112.195.45/space/202511691815/finalProj/src/index.html
+- 个人网站首页的项目介绍里也直接提供“正式版（src）”入口
 - 报告网页版（个人站点可直接打开）：http://202.112.195.45/space/202511691815/finalProj/docs/iteration-3.html
 - 视频网页版（内嵌播放）：http://202.112.195.45/space/202511691815/finalProj/docs/video.html
 - 备份地址：https://echo33550336.github.io/web-frontend-bst/finalProj/
