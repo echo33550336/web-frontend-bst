@@ -1,0 +1,3595 @@
+/* matrix.css —— 黑客帝国 / 极光风格皮肤：只覆盖观感，不改结构与交互。
+   先加载 ../src/css/style.css，再加载本文件。
+   背景特效为纯 CSS：缓慢漂移的极光色团 + 细网格 + 颗粒，无需 JS。 */
+
+:root {
+  --ink: #f4faf7;
+  --sub: #b7c9be;
+  --line: rgba(255, 255, 255, 0.08);
+  --bg: #070f0b;
+  --card: rgba(12, 22, 17, 0.84);
+  --accent: #49dc9b;
+  --accent-strong: #38c289;
+  --accent-soft: rgba(73, 220, 155, 0.16);
+  --path: #58e88f;
+  --new: #5eead4;
+  --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 60px rgba(0, 0, 0, 0.4);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+html { background: #050b08; }
+
+body.matrix {
+  position: relative;
+  background: #070f0b;
+  color: var(--ink);
+  color-scheme: dark;
+  font-family: "Inter", "SF Pro Text", -apple-system, "Segoe UI",
+    "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  overflow-x: hidden;
+}
+
+/* —— 背景：缓慢漂移的极光色带（纯 CSS） —— */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: aurora-hue 36s ease-in-out infinite alternate;
+}
+.aurora span {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  filter: blur(56px) saturate(125%);
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  will-change: transform;
+  animation: aurora-float 32s ease-in-out infinite alternate;
+}
+.aurora .a1 {
+  top: -8%;
+  right: 2%;
+  width: 54vw;
+  height: 15vw;
+  min-height: 150px;
+  transform: rotate(-18deg);
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.64), rgba(45, 212, 191, 0.3) 55%, transparent 82%);
+  animation-duration: 20s;
+}
+.aurora .a2 {
+  top: -12%;
+  left: -10%;
+  width: 46vw;
+  height: 13vw;
+  min-height: 130px;
+  transform: rotate(14deg);
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.42), rgba(74, 222, 128, 0.24) 58%, transparent 84%);
+  opacity: 0.58;
+  animation-duration: 24s;
+  animation-delay: -6s;
+}
+.aurora .a3 {
+  top: 28%;
+  right: -6%;
+  width: 48vw;
+  height: 18vw;
+  min-height: 160px;
+  transform: rotate(-26deg);
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.28), rgba(56, 189, 248, 0.22) 48%, rgba(94, 234, 212, 0.16) 66%, transparent 86%);
+  opacity: 0.58;
+  animation-duration: 27s;
+  animation-delay: -14s;
+}
+.aurora .a4 {
+  bottom: 8%;
+  left: -12%;
+  width: 46vw;
+  height: 13vw;
+  min-height: 130px;
+  transform: rotate(13deg);
+  background: linear-gradient(90deg, rgba(245, 194, 107, 0.16), rgba(16, 185, 129, 0.22) 45%, rgba(45, 212, 191, 0.14) 70%, transparent 88%);
+  opacity: 0.52;
+  animation-duration: 31s;
+  animation-delay: -20s;
+}
+
+@keyframes aurora-float {
+  0%   { translate: -8% -4%; rotate: -3deg; scale: 1.03; }
+  50%  { translate: 6% 6%; rotate: 3deg; scale: 1.16; }
+  100% { translate: 12% -5%; rotate: -2deg; scale: 1.06; }
+}
+@keyframes aurora-hue {
+  from { filter: hue-rotate(-12deg); }
+  to   { filter: hue-rotate(20deg); }
+}
+@keyframes grid-drift {
+  to { background-position: 56px 56px, 56px 56px, center; }
+}
+
+/* 细网格 + 顶部暗角（覆盖在极光上、内容下） */
+body.matrix::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  animation: grid-drift 56s linear infinite;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(120% 85% at 50% 0%, rgba(3, 7, 5, 0.0) 0%, rgba(3, 7, 5, 0.22) 55%, rgba(3, 7, 5, 0.78) 100%);
+  background-size: 56px 56px, 56px 56px, 100% 100%;
+  background-position: center top, center top, center;
+  opacity: 0.34;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+
+body.matrix .wrap { position: relative; z-index: 2; }
+
+::selection { background: rgba(62, 207, 142, 0.28); color: #f2fff7; }
+
+body.matrix :focus-visible {
+  outline: 2px solid rgba(62, 207, 142, 0.75);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* —— 顶部导航 —— */
+body.matrix .topbar {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  font-size: 14px;
+  color: var(--sub);
+}
+body.matrix .topbar a {
+  color: #b9cabd;
+  border: 0;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  background: none;
+  transition: color 0.2s ease;
+}
+body.matrix .topbar a:hover {
+  color: #f2fff7;
+  background: none;
+  border-color: transparent;
+}
+body.matrix .topbar .crumb {
+  color: #cfe7d8;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 2px 0;
+  letter-spacing: 0.02em;
+}
+body.matrix .topbar .crumb[aria-current="page"] {
+  color: #f4faf6;
+  background: none;
+  border: 0;
+}
+
+/* —— 标题区 —— */
+body.matrix .kicker {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: #b9c9bf;
+  padding: 4px 12px;
+  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+body.matrix .kicker::before,
+body.matrix .kicker::after { content: none; }
+
+body.matrix .page-head h1 {
+  color: #f4faf6;
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-shadow: none;
+}
+body.matrix .page-head .subtitle { color: #c2d4c9; }
+body.matrix .page-head .howto { color: var(--sub); }
+body.matrix .page-head .status-note {
+  background: rgba(62, 207, 142, 0.07);
+  border: 1px solid rgba(62, 207, 142, 0.18);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  color: #cdedd9;
+  padding: 12px 16px;
+}
+
+/* —— 画布 / 卡片：磨砂玻璃 —— */
+body.matrix .stage {
+  background:
+    linear-gradient(180deg, rgba(24, 42, 32, 0.86), rgba(13, 23, 17, 0.94));
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(24, 42, 32, 0.86), rgba(13, 23, 17, 0.94));
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+}
+
+body.matrix .card {
+  background:
+    linear-gradient(180deg, rgba(28, 48, 36, 0.84), rgba(14, 24, 18, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+}
+body.matrix .card h2 {
+  color: #d7e9dd;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body.matrix .card h2::before { content: none; }
+
+body.matrix .transport {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: none;
+}
+body.matrix #status {
+  color: #b7cbbf;
+  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+/* —— 控件 —— */
+body.matrix button {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #d7e7dc;
+  min-height: 40px;
+  padding: 8px 14px;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.15s ease;
+}
+body.matrix button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(62, 207, 142, 0.35);
+  color: #f2fff7;
+}
+body.matrix button:active { transform: translateY(1px); }
+body.matrix button.primary {
+  background: linear-gradient(180deg, #4fe0a0, #2fb277);
+  border-color: rgba(62, 207, 142, 0.6);
+  color: #04140c;
+  font-weight: 650;
+  box-shadow: 0 6px 18px rgba(47, 178, 119, 0.18);
+}
+body.matrix button.primary:hover {
+  background: linear-gradient(180deg, #63e8ae, #35bd80);
+  border-color: rgba(62, 207, 142, 0.8);
+  color: #03110a;
+}
+body.matrix button:disabled { opacity: 0.32; }
+
+body.matrix .param label { color: var(--sub); font-size: 14px; }
+body.matrix .param input[type="range"] { accent-color: var(--accent); }
+body.matrix .param .readout {
+  color: #d9ffe9;
+  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 14px;
+}
+body.matrix .hint { color: #8fa89a; }
+
+body.matrix select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #0b1611;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233ecf8e' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 12px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #d7e7dc;
+  padding: 7px 30px 7px 11px;
+  font: inherit;
+  font-size: 14px;
+}
+body.matrix select:hover { border-color: rgba(62, 207, 142, 0.4); }
+body.matrix select:focus { outline: 1px solid rgba(62, 207, 142, 0.7); outline-offset: 1px; }
+body.matrix select option { background: #07110c; color: #d7e7dc; }
+
+body.matrix .metrics .metric {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 10px;
+}
+body.matrix .metric-label { color: var(--sub); }
+body.matrix .metric-value {
+  color: #e9f7ee;
+  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  font-weight: 500;
+}
+body.matrix .metric-unit { color: #8fa89a; }
+
+body.matrix #panel-interval li { color: var(--sub); }
+body.matrix #panel-interval li::before { background: rgba(62, 207, 142, 0.35); }
+body.matrix #panel-interval li.now {
+  color: #e6fff0;
+  background: rgba(62, 207, 142, 0.14);
+  border-radius: 6px;
+  font-weight: 500;
+}
+body.matrix #panel-interval li.now::before { background: var(--accent); }
+
+body.matrix .candidates-line {
+  color: var(--sub);
+  font-size: 14px;
+  margin-top: 8px;
+}
+body.matrix .candidates-line b { color: #e9f7ee; font-weight: 600; }
+
+/* —— SVG 树 —— */
+body.matrix .edge { stroke: rgba(150, 190, 165, 0.28); }
+body.matrix .edge.on-path { stroke: var(--path); }
+body.matrix .node-circle {
+  fill: rgba(7, 16, 11, 0.95);
+  stroke: rgba(62, 207, 142, 0.82);
+  stroke-width: 1.5;
+}
+body.matrix .node-circle.on-path {
+  fill: rgba(16, 38, 26, 0.95);
+  stroke: #7cf0b0;
+}
+body.matrix .node-circle.is-new { stroke: var(--new); fill: rgba(8, 32, 32, 0.95); }
+body.matrix .node-value { fill: #e9f7ee; }
+body.matrix .node-interval { fill: #9db3a5; }
+
+/* —— 首页 —— */
+body.matrix .card-link {
+  background: linear-gradient(180deg, rgba(20, 34, 26, 0.82), rgba(8, 14, 11, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+body.matrix .card-link:hover {
+  transform: translateY(-3px);
+  border-color: rgba(62, 207, 142, 0.35);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+body.matrix .card-link h2 {
+  color: #f4faf6;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+body.matrix .card-link h2::before { content: none; }
+
+body.matrix .cards + .card h2 { font-size: 16px; }
+body.matrix .card-link p { color: var(--sub); }
+body.matrix .card-link .type {
+  background: rgba(62, 207, 142, 0.08);
+  border: 1px solid rgba(62, 207, 142, 0.2);
+  border-radius: 999px;
+  color: #b7cbbf;
+  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+body.matrix .card-link .go { color: var(--accent); }
+body.matrix .card-link.visited {
+  border-color: rgba(62, 207, 142, 0.35);
+  background: linear-gradient(180deg, rgba(22, 44, 32, 0.55), rgba(8, 16, 12, 0.65));
+}
+body.matrix .card-link.visited .type { color: var(--new); border-color: rgba(94, 234, 212, 0.3); }
+
+body.matrix .cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  background: linear-gradient(180deg, rgba(62, 207, 142, 0.16), rgba(62, 207, 142, 0.08));
+  border: 1px solid rgba(62, 207, 142, 0.35);
+  border-radius: 999px;
+  color: #d9ffe9;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+body.matrix .cta:hover {
+  background: linear-gradient(180deg, #4fe0a0, #2fb277);
+  color: #04140c;
+}
+body.matrix .progress-note {
+  background: rgba(255, 255, 255, 0.04);
+  color: #b8d4c4;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+body.matrix .site-footer { border-top: 1px solid var(--line); color: #8fa89a; }
+body.matrix .site-footer a {
+  color: #c3e2cf;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+}
+body.matrix .site-footer a:hover { color: var(--accent); }
+body.matrix .site-footer .who { color: #7f9a8a; }
+
+/* —— 页底学习路径 —— */
+body.matrix .page-nav { border-top: 1px solid var(--line); }
+body.matrix .page-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  color: #cfe3d6;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+body.matrix .page-nav a:hover {
+  background: rgba(62, 207, 142, 0.1);
+  border-color: rgba(62, 207, 142, 0.35);
+  color: #eafff2;
+}
+
+/* —— 难点 2：指针、候选、判定 —— */
+body.matrix #panel-choose {
+  background: rgba(62, 207, 142, 0.06);
+  border: 1px solid rgba(62, 207, 142, 0.2);
+  border-radius: 12px;
+}
+body.matrix #choose-heading { color: #b8e6cd; }
+body.matrix .choose-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #d7e7dc;
+}
+body.matrix .choose-btn:hover {
+  border-color: rgba(62, 207, 142, 0.4);
+  color: #eafff2;
+}
+body.matrix .choose-btn.is-correct {
+  background: rgba(62, 207, 142, 0.12);
+  border-color: rgba(62, 207, 142, 0.45);
+  color: #d9ffe9;
+}
+body.matrix .choose-btn.is-wrong {
+  background: rgba(251, 113, 133, 0.1);
+  border-color: rgba(251, 113, 133, 0.4);
+  color: #ffdbe1;
+}
+body.matrix #panel-feedback.ok {
+  background: rgba(62, 207, 142, 0.1);
+  color: #d9ffe9;
+  border-left-color: var(--accent);
+}
+body.matrix #panel-feedback.warn {
+  background: rgba(250, 204, 21, 0.08);
+  color: #ffe9a8;
+  border-left-color: #eab308;
+}
+body.matrix #panel-feedback.bad {
+  background: rgba(251, 113, 133, 0.09);
+  color: #ffdbe1;
+  border-left-color: #fb7185;
+}
+body.matrix .check-line.ok { color: #7cf0b0; }
+body.matrix .check-line.bad { color: #ffb3c0; }
+body.matrix .check-line.warn { color: #ffe9a8; }
+
+body.matrix .step-item { color: #8fa89a; }
+body.matrix .step-item:hover { color: #d9ffe9; }
+body.matrix .step-item.done { color: #6b8a78; }
+body.matrix .step-item.now { color: var(--accent); }
+
+body.matrix .node-circle.is-target { stroke: #fb7185; fill: rgba(40, 12, 18, 0.95); }
+body.matrix .node-circle.is-succ { stroke: var(--path); fill: rgba(22, 40, 26, 0.95); }
+body.matrix .node-circle.is-verified { stroke: var(--accent); fill: rgba(14, 40, 26, 0.95); }
+body.matrix .node-circle.is-candidate-a { stroke: var(--accent); fill: rgba(14, 40, 26, 0.95); }
+body.matrix .node-circle.is-candidate-b { stroke: #a78bfa; fill: rgba(28, 20, 46, 0.95); }
+body.matrix .node-circle.is-candidate-c { stroke: #fb7185; fill: rgba(40, 12, 18, 0.95); }
+body.matrix .node-circle.is-wrong-candidate { stroke: #eab308; }
+body.matrix .node-circle.is-broken { stroke: #fb7185; fill: rgba(40, 12, 18, 0.95); }
+body.matrix .edge.is-new-link { stroke: var(--accent); }
+body.matrix .edge.is-broken { stroke: #fb7185; }
+
+body.matrix .node-tag { stroke: #07110c; }
+body.matrix .target-tag { fill: #ffb3c0; }
+body.matrix .succ-tag { fill: var(--path); }
+body.matrix .candidate-tag.key-a { fill: var(--accent); }
+body.matrix .candidate-tag.key-b { fill: #a78bfa; }
+body.matrix .candidate-tag.key-c { fill: #ffb3c0; }
+body.matrix .wrong-tag { fill: #eab308; }
+body.matrix .ghost-circle { fill: rgba(7, 16, 11, 0.95); stroke: #fb7185; }
+body.matrix .ghost-value { fill: #ffb3c0; }
+body.matrix .ghost-label { fill: #ffb3c0; }
+body.matrix .pointer-line.walk { stroke: var(--new); }
+body.matrix .pointer-line.detach,
+body.matrix .pointer-line.cut { stroke: #fb7185; }
+body.matrix .pointer-line.attach,
+body.matrix .pointer-line.new { stroke: var(--accent); }
+body.matrix .pointer-line.candidate { stroke: #a78bfa; }
+body.matrix .pointer-label { fill: #d4e8dd; stroke: #07110c; }
+body.matrix .pointer-label.detach,
+body.matrix .pointer-label.cut { fill: #ffb3c0; }
+body.matrix .pointer-label.attach,
+body.matrix .pointer-label.new { fill: #7cf0b0; }
+body.matrix .orphan-label { fill: #ffb3c0; }
+body.matrix marker path[fill="#1f3a5f"] { fill: var(--accent); }
+body.matrix marker path[fill="#2f7d4f"] { fill: var(--accent); }
+body.matrix marker path[fill="#b3261e"] { fill: #fb7185; }
+body.matrix marker path[fill="#6a4fa3"] { fill: #a78bfa; }
+
+/* —— 难点 3：双画布、读数、折线 —— */
+body.matrix .canvas-col svg {
+  background: rgba(4, 9, 7, 0.6);
+  border-color: rgba(255, 255, 255, 0.075);
+  border-radius: 12px;
+}
+body.matrix .canvas-col .caption { color: var(--sub); }
+body.matrix .stage .mv-left { color: var(--new); }
+body.matrix .stage .mv-right { color: var(--path); }
+body.matrix .stage .metric-sep { color: rgba(255, 255, 255, 0.16); }
+body.matrix #reshuffle-note { color: #9fd8b5; }
+body.matrix .chart-block { border-top-color: var(--line); }
+body.matrix .chart-title { color: #d7e7dc; }
+body.matrix .chart-legend { color: var(--sub); }
+body.matrix .legend-left { background: var(--new); }
+body.matrix .legend-right { background: var(--path); }
+body.matrix .chart-metric { color: var(--sub); }
+body.matrix .chart-metric select {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #d7e7dc;
+}
+body.matrix .chart-metric select:focus {
+  outline: 1px solid rgba(62, 207, 142, 0.7);
+  border-color: rgba(62, 207, 142, 0.4);
+}
+body.matrix #chart .chart-grid { stroke: rgba(255, 255, 255, 0.08); }
+body.matrix #chart .chart-axis { stroke: rgba(255, 255, 255, 0.14); }
+body.matrix #chart .chart-line-left { stroke: var(--new); }
+body.matrix #chart .chart-line-right { stroke: var(--path); }
+body.matrix #chart .chart-dot-left { fill: var(--new); }
+body.matrix #chart .chart-dot-right { fill: var(--path); }
+body.matrix #chart .chart-cursor { stroke: rgba(255, 255, 255, 0.12); }
+body.matrix #chart .chart-tick { fill: var(--sub); }
+body.matrix #chart .chart-axis-label { fill: var(--sub); }
+body.matrix .chart-note { color: #8fa89a; }
+body.matrix #conclusion-card { border-left-color: var(--accent); }
+body.matrix #conclusion-card h2 { color: #a9e8c4; }
+
+/* 左树统一青绿，与折线图左侧保持一致 */
+body.matrix #canvas-left .node-circle { stroke: var(--new); }
+body.matrix #canvas-left .node-circle.on-path { stroke: #8ff5e6; fill: rgba(8, 34, 32, 0.95); }
+body.matrix #canvas-left .node-value { fill: #e4fbf7; }
+body.matrix #canvas-left .edge { stroke: rgba(94, 234, 212, 0.26); }
+body.matrix #canvas-left .edge.on-path { stroke: var(--new); }
+
+/* 键盘焦点 */
+body.matrix [role="button"]:focus-visible,
+body.matrix g:focus-visible {
+  outline: 2px solid rgba(62, 207, 142, 0.75);
+  outline-offset: 2px;
+}
+
+/* 细滚动条 */
+body.matrix ::-webkit-scrollbar { width: 10px; height: 10px; }
+body.matrix ::-webkit-scrollbar-track { background: #040907; }
+body.matrix ::-webkit-scrollbar-thumb {
+  background: #1d3328;
+  border: 2px solid #040907;
+  border-radius: 8px;
+}
+body.matrix ::-webkit-scrollbar-thumb:hover { background: #2f5a42; }
+
+@media (max-width: 720px) {
+  body.matrix .cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  body.matrix .topbar { font-size: 12px; }
+  body.matrix::before { filter: blur(48px); opacity: 0.6; }
+  body.matrix .stage { border-radius: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  .aurora span,
+  body.matrix::after { animation: none !important; }
+  body.matrix .card-link,
+  body.matrix button { transition: none; }
+}
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   设计检查修复：字号收敛 / 点击区域 / 转场动画
+   ============================================================ */
+
+/* 统一字号层级：12 / 14 / 15 / 16 / 32 */
+body.matrix { font-size: 15px; }
+body.matrix .topbar,
+body.matrix .topbar a,
+body.matrix .crumb { font-size: 14px; }
+body.matrix .subtitle { font-size: 15px; }
+body.matrix .param label { font-size: 14px; }
+body.matrix button { font-size: 14px; }
+body.matrix .step-list li,
+body.matrix .steps li,
+body.matrix #panel-steps li { font-size: 14px; }
+body.matrix .card h2 { font-size: 15px; }
+body.matrix .cards + .card h2 { font-size: 16px; }
+body.matrix .metric-label,
+body.matrix .caption,
+body.matrix #chart-note,
+body.matrix .metric-unit { font-size: 12px; }
+body.matrix .chart-title { font-size: 14px; }
+body.matrix #chart text { font-size: 12px; }
+body.matrix .metric-value,
+body.matrix .mv { font-size: 16px; }
+
+/* 折线说明限制每行字符数（≤45） */
+body.matrix #chart-note {
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+
+/* 滑块的点击 / 触摸高度不小于 24px */
+body.matrix input[type="range"] {
+  height: 26px;
+  min-height: 26px;
+  cursor: pointer;
+}
+
+/* —— 页面转场 —— */
+@view-transition { navigation: auto; }
+
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-6px) scale(0.996); }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(10px) scale(1.004); }
+}
+::view-transition-old(root) {
+  animation: vt-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.matrix .wrap {
+  animation: page-enter 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.matrix .cards > *,
+body.matrix .layout > * {
+  animation: card-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+body.matrix .cards > *:nth-child(2),
+body.matrix .layout > *:nth-child(2) { animation-delay: 70ms; }
+body.matrix .cards > *:nth-child(3) { animation-delay: 140ms; }
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.matrix .is-updating { animation: step-in 300ms ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.matrix .wrap,
+  body.matrix .cards > *,
+  body.matrix .layout > *,
+  body.matrix .is-updating { animation: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none !important; }
+}
+
+/* 消除剩余 13px / 10.5px / 11px 字号，收敛为 12 / 14 / 15 / 16 / 32 */
+body.matrix .readout,
+body.matrix .check-line,
+body.matrix .candidates-line,
+body.matrix .step-title,
+body.matrix select,
+body.matrix select option { font-size: 14px; }
+body.matrix .node-interval,
+body.matrix .node-tag { font-size: 12px; }
+
+body.matrix .param .readout { font-size: 14px; }
+
+/* ============================================================
+   参考站设计要素：编辑感大字 / 浮窗舞台 / 颗粒质感 / 跟随光斑 / 阅读进度
+   ============================================================ */
+
+/* 1. 首页主标题更有编辑感，并加局部光晕（awwwards / 21st.dev） */
+body.matrix .page-head { position: relative; }
+body.matrix .page-head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -140px;
+  left: -12%;
+  width: 64%;
+  height: 320px;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(73, 220, 155, 0.2), rgba(56, 189, 248, 0.08) 55%, transparent 72%);
+  filter: blur(42px);
+}
+body.matrix .page-head h1 {
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+/* 2. 画布像一扇浮窗（21st.dev 的应用窗口） */
+body.matrix .stage {
+  position: relative;
+  padding-top: 24px;
+  background-image:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 38%), rgba(73, 220, 155, 0.1), transparent 62%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(24, 42, 32, 0.9), rgba(13, 23, 17, 0.95));
+  background-size: auto, 32px 32px, 32px 32px, 100% 100%;
+}
+body.matrix .stage::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: 15px 0 0 #febc2e, 30px 0 0 #28c840;
+  opacity: 0.5;
+}
+body.matrix .stage::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 62px;
+  right: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), transparent 70%);
+  pointer-events: none;
+}
+
+/* 3. 首页卡片做轻微 bento 不对称（21st.dev / siteinspire） */
+body.matrix .cards { grid-template-columns: 1.24fr 1fr 1fr; }
+body.matrix .card-link {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+body.matrix .card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(73, 220, 155, 0.6), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+body.matrix .card-link:hover {
+  transform: translateY(-3px);
+  border-color: rgba(73, 220, 155, 0.32);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.36);
+}
+body.matrix .card-link:hover::after { opacity: 1; }
+@media (max-width: 900px) {
+  body.matrix .cards { grid-template-columns: 1fr; }
+}
+
+/* 4. 极细颗粒，压住大面积渐变的「塑料感」（awwwards / onepagelove） */
+body.matrix::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* 5. 顶部阅读进度（landing.love 常见细节） */
+body.matrix .scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  width: 100%;
+  height: 2px;
+  transform: scaleX(var(--scroll, 0));
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #49dc9b, #5eead4);
+  pointer-events: none;
+}
+
+
+/* 字号再收敛：代码/键名与正文同档；副标题限宽，避免单行过长 */
+body.matrix code,
+body.matrix kbd { font-size: 14px; }
+body.matrix .page-head .subtitle { max-width: 620px; }
+body.matrix p { text-wrap: pretty; }
+
+/* 表单控件与页内局部规则统一到 14px 档 */
+body.matrix input,
+body.matrix select,
+body.matrix textarea { font-size: 14px; }
+body.matrix #panel-feedback,
+body.matrix .check-line,
+body.matrix #panel-steps,
+body.matrix #panel-steps li,
+body.matrix .choose-btn { font-size: 14px; }
+
+/* =========================================================================
+   interstellar.css（追加层）：星际穿越风格
+   深空底 + 星尘 + 固定竖向引导线（随滚动上下移动）+ 琥珀/冰蓝双色。
+   只改观感，不改结构、脚本与数据。
+   ========================================================================= */
+
+:root {
+  --ink: #eaf1f8;
+  --sub: #93a6ba;
+  --line: rgba(168, 196, 226, 0.16);
+  --bg: #04060b;
+  --card: rgba(8, 13, 21, 0.66);
+  --accent: #d8a24a;
+  --accent-strong: #c08a32;
+  --accent-soft: rgba(216, 162, 74, 0.12);
+  --path: #e6b667;
+  --new: #9cc7e8;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+}
+
+html { background: #04060b; }
+
+body.matrix {
+  background-color: #04060b;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.38) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 65%, rgba(156, 199, 232, 0.3) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 40% 85%, rgba(255, 255, 255, 0.22) 0 1px, transparent 1.5px),
+    radial-gradient(1100px 720px at 82% -12%, rgba(44, 70, 102, 0.4), transparent 66%),
+    radial-gradient(900px 620px at 4% 10%, rgba(24, 40, 62, 0.45), transparent 70%);
+  background-size: 340px 280px, 460px 380px, 620px 520px, auto, auto;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: "Inter", "Helvetica Neue", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 旧版极光不再使用 */
+.aurora { display: none !important; }
+
+/* —— 上下滑动引导线：竖向细线 + 随滚动下移的琥珀刻度 —— */
+body.matrix::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(150, 185, 220, 0.085) 0 1px,
+      transparent 1px 12.5%),
+    radial-gradient(circle, rgba(216, 162, 74, 0.5) 0 1px, transparent 1.7px);
+  background-size: auto, 12.5% 140px;
+  background-position: 0 0, 0 calc(var(--scroll-y, 0px) * -0.32);
+  opacity: 0.9;
+}
+
+/* 暗角 + 极轻微胶片颗粒 */
+body.matrix::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, transparent 52%, rgba(2, 4, 8, 0.55) 100%),
+    url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.16;
+}
+
+body.matrix .wrap { position: relative; z-index: 2; }
+
+/* —— 导航与标题：细、宽字距、方角 —— */
+body.matrix .topbar {
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  letter-spacing: 0.14em;
+}
+body.matrix .topbar a {
+  color: var(--sub);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+}
+body.matrix .topbar a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+  background: none;
+}
+body.matrix .topbar .crumb {
+  border: 0;
+  border-radius: 0;
+  color: var(--sub);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  background: none;
+  padding: 10px 0;
+}
+body.matrix .topbar .crumb[aria-current="page"] {
+  color: var(--accent);
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+body.matrix .page-head { position: relative; }
+body.matrix .page-head::before {
+  content: "";
+  position: absolute;
+  right: -14%;
+  top: -58%;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 57.8%, rgba(216, 162, 74, 0.22) 58.1%, transparent 58.7%),
+    radial-gradient(circle, transparent 47.4%, rgba(156, 199, 232, 0.15) 47.7%, transparent 48.3%);
+  pointer-events: none;
+  opacity: 0.9;
+}
+body.matrix .page-head h1 {
+  color: var(--ink);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  font-size: clamp(40px, 4.6vw, 64px);
+  line-height: 1.18;
+  text-shadow: 0 0 32px rgba(156, 199, 232, 0.12);
+}
+body.matrix .page-head .subtitle { color: var(--sub); font-size: 18px; letter-spacing: 0.04em; }
+body.matrix .page-head .howto { color: var(--sub); font-size: 16px; }
+body.matrix .page-head .status-note {
+  border-left: 1px solid var(--accent);
+  background: rgba(216, 162, 74, 0.06);
+  color: #d9c39a;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+/* —— 首页卡片：技术手册条目 —— */
+body.matrix .card-link {
+  border: 1px solid var(--line);
+  border-top: 1px solid rgba(216, 162, 74, 0.45);
+  border-radius: 0;
+  background: rgba(8, 13, 21, 0.5);
+  box-shadow: none;
+  padding: 26px 24px 22px;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+body.matrix .card-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(216, 162, 74, 0.6);
+  background: rgba(14, 21, 32, 0.62);
+  box-shadow: none;
+}
+body.matrix .card-link h2 {
+  color: var(--ink);
+  font-weight: 300;
+  font-size: 24px;
+  letter-spacing: 0.03em;
+}
+body.matrix .card-link h2::before { content: none; }
+body.matrix .card-link p { color: var(--sub); font-size: 17px; line-height: 1.72; }
+body.matrix .card-link .type {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  padding: 0;
+}
+body.matrix .card-link .go {
+  color: var(--accent);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+}
+body.matrix .card-link.visited { border-color: rgba(156, 199, 232, 0.5); }
+body.matrix .card-link.visited .type { color: var(--new); }
+
+body.matrix .cta {
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  box-shadow: none;
+}
+body.matrix .cta:hover {
+  background: var(--accent);
+  color: #0a0d12;
+  box-shadow: 0 0 30px rgba(216, 162, 74, 0.25);
+}
+
+/* —— 画布 / 卡片：细线 HUD 面板 —— */
+body.matrix .stage {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(6, 10, 17, 0.72);
+  box-shadow: none;
+  backdrop-filter: blur(3px);
+}
+body.matrix .stage::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(216, 162, 74, 0.12);
+  pointer-events: none;
+}
+body.matrix .card {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(7, 11, 18, 0.62);
+  box-shadow: none;
+  backdrop-filter: blur(3px);
+}
+body.matrix .card h2 {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: none;
+}
+body.matrix .card h2::before { content: none; }
+body.matrix .transport {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(4, 7, 12, 0.5);
+}
+body.matrix #status { color: var(--sub); font-size: 16px; letter-spacing: 0.08em; }
+
+/* —— 控件：方角、细边、琥珀主色 —— */
+body.matrix button {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  box-shadow: none;
+}
+body.matrix button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(216, 162, 74, 0.06);
+}
+body.matrix button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0a0d12;
+  box-shadow: 0 0 26px rgba(216, 162, 74, 0.22);
+}
+body.matrix button.primary:hover { background: #e7b562; color: #0a0d12; }
+body.matrix button:disabled { opacity: 0.35; }
+
+body.matrix .param label { color: var(--sub); font-size: 16px; letter-spacing: 0.06em; }
+body.matrix .param input[type="range"] { accent-color: var(--accent); }
+body.matrix .param .readout { color: var(--ink); font-weight: 300; }
+
+body.matrix select {
+  background-color: #070b12;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+}
+body.matrix select:hover { border-color: var(--accent); }
+body.matrix select:focus { outline: 1px solid var(--accent); outline-offset: 1px; }
+body.matrix select option { background: #070b12; color: var(--ink); }
+
+/* —— 读数 / 区间 / 候选 —— */
+body.matrix .metrics .metric {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(6, 10, 17, 0.55);
+}
+body.matrix .metric-label { color: var(--sub); font-size: 16px; letter-spacing: 0.1em; }
+body.matrix .metric-value { color: var(--ink); font-weight: 300; }
+body.matrix .metric-unit { color: var(--sub); font-size: 16px; }
+body.matrix .stage .mv-left { color: var(--new); }
+body.matrix .stage .mv-right { color: var(--accent); }
+
+body.matrix #panel-interval li { color: var(--sub); font-size: 16px; }
+body.matrix #panel-interval li::before { background: rgba(216, 162, 74, 0.4); }
+body.matrix #panel-interval li.now {
+  color: var(--ink);
+  background: rgba(216, 162, 74, 0.1);
+  border-color: rgba(216, 162, 74, 0.4);
+}
+body.matrix #panel-interval li.now::before { background: var(--accent); }
+body.matrix .candidates-line { color: var(--sub); font-size: 16px; letter-spacing: 0.06em; }
+body.matrix .candidates-line b { color: var(--ink); font-weight: 500; }
+
+/* —— SVG 树：白描边、琥珀路径、冰蓝新节点 —— */
+body.matrix .edge { stroke: rgba(160, 190, 220, 0.3); }
+body.matrix .edge.on-path { stroke: var(--path); }
+body.matrix .node-circle {
+  fill: #060a12;
+  stroke: #c6d8ea;
+  stroke-width: 1.4;
+}
+body.matrix .node-circle.on-path {
+  fill: rgba(216, 162, 74, 0.12);
+  stroke: var(--accent);
+}
+body.matrix .node-circle.is-new { stroke: var(--new); fill: rgba(156, 199, 232, 0.14); }
+body.matrix .node-value { fill: #eef4fa; font-weight: 400; }
+body.matrix .node-interval { fill: #7e93a8; font-size: 14px; }
+
+/* d2 状态色：目标红、后继琥珀、候选冰蓝/灰/红 */
+body.matrix .node-circle.is-target { stroke: #c46a6a; fill: rgba(196, 106, 106, 0.14); }
+body.matrix .node-circle.is-succ { stroke: var(--path); fill: rgba(216, 162, 74, 0.14); }
+body.matrix .node-circle.is-verified { stroke: #7fb58c; fill: rgba(127, 181, 140, 0.14); }
+body.matrix .node-circle.is-candidate-a { stroke: var(--new); fill: rgba(156, 199, 232, 0.14); }
+body.matrix .node-circle.is-candidate-b { stroke: #a9b7c8; fill: rgba(169, 183, 200, 0.12); }
+body.matrix .node-circle.is-candidate-c { stroke: #c46a6a; fill: rgba(196, 106, 106, 0.14); }
+body.matrix .node-circle.is-wrong-candidate { stroke: #d8a24a; }
+body.matrix .node-circle.is-broken { stroke: #c46a6a; fill: rgba(196, 106, 106, 0.16); }
+body.matrix .edge.is-new-link { stroke: var(--accent); }
+body.matrix .edge.is-broken { stroke: #c46a6a; }
+body.matrix .target-tag { fill: #d99a9a; }
+body.matrix .succ-tag { fill: var(--path); }
+body.matrix .candidate-tag.key-a { fill: var(--new); }
+body.matrix .candidate-tag.key-b { fill: #a9b7c8; }
+body.matrix .candidate-tag.key-c { fill: #d99a9a; }
+body.matrix .wrong-tag { fill: var(--accent); }
+body.matrix .ghost-circle { fill: rgba(6, 10, 18, 0.95); stroke: #c46a6a; }
+body.matrix .ghost-value, body.matrix .ghost-label, body.matrix .orphan-label { fill: #d99a9a; }
+body.matrix .pointer-line.walk { stroke: var(--new); }
+body.matrix .pointer-line.detach,
+body.matrix .pointer-line.cut { stroke: #c46a6a; }
+body.matrix .pointer-line.attach,
+body.matrix .pointer-line.new { stroke: var(--accent); }
+body.matrix .pointer-line.candidate { stroke: #a9b7c8; }
+body.matrix .pointer-label { fill: var(--ink); stroke: #060a12; }
+body.matrix .pointer-label.detach,
+body.matrix .pointer-label.cut { fill: #d99a9a; }
+body.matrix .pointer-label.attach,
+body.matrix .pointer-label.new { fill: var(--accent); }
+
+/* —— 难点 2 判定 / 反馈 / 步骤 —— */
+body.matrix #panel-choose {
+  border: 1px solid rgba(216, 162, 74, 0.35);
+  border-left: 2px solid var(--accent);
+  border-radius: 0;
+  background: rgba(216, 162, 74, 0.05);
+}
+body.matrix #choose-heading { color: var(--accent); letter-spacing: 0.16em; }
+body.matrix .choose-btn {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(6, 10, 17, 0.6);
+  color: var(--ink);
+  font-size: 16px;
+}
+body.matrix .choose-btn:hover { border-color: var(--accent); color: var(--accent); }
+body.matrix .choose-btn.is-correct {
+  border-color: #7fb58c;
+  background: rgba(127, 181, 140, 0.12);
+  color: #a8d8b3;
+}
+body.matrix .choose-btn.is-wrong {
+  border-color: #c46a6a;
+  background: rgba(196, 106, 106, 0.12);
+  color: #e0a3a3;
+}
+body.matrix #panel-feedback.ok { background: rgba(127, 181, 140, 0.1); color: #a8d8b3; }
+body.matrix #panel-feedback.warn { background: rgba(216, 162, 74, 0.1); color: #e0c48e; }
+body.matrix #panel-feedback.bad { background: rgba(196, 106, 106, 0.12); color: #e0a3a3; }
+body.matrix .check-line.ok { color: #a8d8b3; }
+body.matrix .check-line.bad { color: #e0a3a3; }
+body.matrix .check-line.warn { color: #e0c48e; }
+body.matrix .step-item { color: var(--sub); font-size: 16px; }
+body.matrix .step-item:hover { color: var(--ink); }
+body.matrix .step-item.done { color: #66788b; }
+body.matrix .step-item.now { color: var(--accent); }
+
+/* —— 难点 3：双画布 / 折线 —— */
+body.matrix .canvas-col svg {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+body.matrix .canvas-col .caption { color: var(--sub); font-size: 16px; letter-spacing: 0.04em; }
+body.matrix .chart-block { border-top-color: var(--line); }
+body.matrix .chart-title { color: var(--sub); font-size: 16px; letter-spacing: 0.1em; }
+body.matrix .chart-legend { color: var(--sub); font-size: 16px; }
+body.matrix .legend-left { background: var(--new); }
+body.matrix .legend-right { background: var(--accent); }
+body.matrix .chart-metric { color: var(--sub); font-size: 16px; }
+body.matrix .chart-metric select { font-size: 16px; }
+body.matrix #chart .chart-grid { stroke: rgba(160, 190, 220, 0.1); }
+body.matrix #chart .chart-axis { stroke: rgba(160, 190, 220, 0.2); }
+body.matrix #chart .chart-line-left { stroke: var(--new); }
+body.matrix #chart .chart-line-right { stroke: var(--accent); }
+body.matrix #chart .chart-dot-left { fill: var(--new); }
+body.matrix #chart .chart-dot-right { fill: var(--accent); }
+body.matrix #chart .chart-cursor { stroke: rgba(160, 190, 220, 0.18); }
+body.matrix #chart .chart-tick { fill: var(--sub); }
+body.matrix #chart .chart-axis-label { fill: var(--sub); }
+body.matrix .chart-note { color: var(--sub); font-size: 16px; }
+body.matrix #chart text { font-size: 14px; }
+body.matrix #panel-conclusion { border-left: 2px solid var(--accent); }
+body.matrix #panel-conclusion h2 { color: var(--accent); }
+
+/* —— 页脚 / 学习路径 / 进度 —— */
+body.matrix .site-footer { border-top: 1px solid var(--line); color: var(--sub); letter-spacing: 0.06em; }
+body.matrix .site-footer a { color: var(--sub); font-size: 16px; letter-spacing: 0.08em; }
+body.matrix .site-footer a:hover { color: var(--accent); }
+body.matrix .site-footer .who { color: #6d8094; }
+body.matrix .page-nav { border-top: 1px solid var(--line); }
+body.matrix .page-nav a {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sub);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+body.matrix .page-nav a:hover { border-color: var(--accent); color: var(--accent); }
+body.matrix .progress-note { color: var(--accent); font-size: 16px; letter-spacing: 0.06em; }
+
+/* 顶部阅读进度条改为琥珀细线 */
+body.matrix .scroll-progress {
+  background: linear-gradient(90deg, var(--accent), #f2d08a);
+  box-shadow: 0 0 12px rgba(216, 162, 74, 0.4);
+}
+
+@media (max-width: 900px) {
+  body.matrix .page-head::before { display: none; }
+  body.matrix .page-head h1 { font-size: clamp(32px, 7vw, 44px); }
+}
+
+/* 修正旧皮肤残留：网格/圆点/顶部渐变线不再叠加 */
+body.matrix::after {
+  background-size: 100% 100%, 180px 180px;
+  background-repeat: no-repeat, repeat;
+  opacity: 0.14;
+}
+body.matrix .stage::before { display: none; }
+body.matrix .stage::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  height: auto;
+  background: none;
+  border: 1px solid rgba(216, 162, 74, 0.14);
+  pointer-events: none;
+}
+body.matrix .card-link::after { content: none; }
+
+/* 引导线更清楚：竖向细线 + 随滚动移动的琥珀刻度 */
+body.matrix::before {
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(168, 198, 232, 0.17) 0 1px,
+      transparent 1px 12.5%),
+    radial-gradient(circle, rgba(216, 162, 74, 0.85) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgba(156, 199, 232, 0.5) 0 1px, transparent 1.6px);
+  background-size: auto, 12.5% 112px, 12.5% 280px;
+  background-position:
+    0 0,
+    0 calc(var(--scroll-y, 0px) * -0.32),
+    0 calc(var(--scroll-y, 0px) * -0.14);
+  opacity: 1;
+}
+
+/* 首页/演示页的轨道环，放到标题右后方可见位置 */
+body.matrix .page-head::before {
+  right: 2%;
+  top: -30%;
+  width: 560px;
+  height: 560px;
+  opacity: 0.85;
+  background:
+    radial-gradient(circle, transparent 57.6%, rgba(216, 162, 74, 0.32) 57.9%, transparent 58.5%),
+    radial-gradient(circle, transparent 47.2%, rgba(156, 199, 232, 0.2) 47.5%, transparent 48.1%);
+}
+
+@media (max-width: 900px) {
+  body.matrix .page-head::before { display: none; }
+}
+
+/* 清除旧皮肤残留的混合模式、动画与遮罩 */
+body.matrix::before {
+  mix-blend-mode: normal;
+  animation: none;
+}
+body.matrix::after {
+  animation: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* 引导线最终形态：竖线 + 线上的琥珀刻度（随滚动上下移动） */
+body.matrix::before {
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(168, 198, 232, 0.22) 0 1px,
+      transparent 1px 12.5%),
+    radial-gradient(circle at 0 1px, rgba(216, 162, 74, 0.8) 0 1.7px, transparent 2.3px);
+  background-size: auto, 12.5% 140px;
+  background-position: 0 0, 0 calc(var(--scroll-y, 0px) * -0.32);
+}
+
+/* 轨道环放到可见的右上角 */
+body.matrix .page-head::before {
+  right: -6%;
+  top: -14%;
+  width: 640px;
+  height: 640px;
+  opacity: 0.9;
+}
+
+/* 面板半透明，让星尘与引导线透出来 */
+body.matrix .stage { background: rgba(6, 10, 17, 0.55); }
+body.matrix .card { background: rgba(6, 10, 17, 0.5); }
+body.matrix .page-head h1 {
+  font-family: "Inter Light", "Helvetica Neue", "Segoe UI Light", "Segoe UI", "PingFang SC", "Microsoft YaHei Light", "Microsoft YaHei", sans-serif;
+  font-weight: 200;
+}
+
+/* 标题断行：不让中文词被从中间劈开 */
+body.matrix .page-head h1 { text-wrap: balance; }
+body.matrix .page-head h1 .keep { white-space: nowrap; }
+body.matrix #page-title { font-size: clamp(36px, 3.8vw, 54px); }
+
+/* 引导线：琥珀刻度缓慢上移，滚动时整层轻微位移 */
+@keyframes guide-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 0, 0 -140px; }
+}
+body.matrix::before {
+  transform: translateY(calc(var(--scroll-y, 0px) * -0.15));
+  animation: guide-drift 26s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.matrix::before { animation: none; }
+}
+
+/* 星系画布：在星尘与引导线之下、内容之上 */
+#galaxy {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+body.matrix::before { z-index: 1; }
+body.matrix { background: #04060b; }
+#galaxy { opacity: 0.9; }
+body.matrix .card { background: rgba(6, 10, 17, 0.72); }
+body.matrix .stage { background: rgba(6, 10, 17, 0.68); }
+body.matrix .card { background: rgba(6, 10, 17, 0.64); }
+body.matrix .stage { background: rgba(6, 10, 17, 0.66); }
+#galaxy { opacity: 0.85; }
+body.matrix .card { background: rgba(6, 10, 17, 0.72); }
+body.matrix .card-link { background: rgba(6, 10, 17, 0.78); }
+@media (max-width: 900px) {
+  #galaxy { opacity: 0.6; }
+}
+@media (max-width: 900px) {
+  body.matrix .cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body.matrix .page-head h1 .keep { white-space: normal; }
+}
+@media (max-width: 640px) {
+  body.matrix .page-head h1 .keep { display: block; white-space: nowrap; }
+}
+body.matrix::before {
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(168, 198, 232, 0.24) 0 1px,
+      transparent 1px 12.5%),
+    radial-gradient(circle at 0 1px, rgba(230, 178, 86, 0.95) 0 2px, transparent 2.6px);
+  background-size: auto, 12.5% 96px;
+  background-position: 0 0, 0 calc(var(--scroll-y, 0px) * -0.3);
+}
+/* 入场动画只保留页面级转场；卡片直接可见，避免截图/低性能设备停在半透明状态 */
+body.matrix .wrap,
+body.matrix .cards > *,
+body.matrix .layout > * {
+  animation: none !important;
+}
+
+/* 舞台幕布 */
+.intro-lock, .intro-lock body { overflow: hidden !important; }
+.stage-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  cursor: pointer;
+  background: #03050a;
+}
+.stage-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.4%;
+  background-color: #03050a;
+  background-image:
+    radial-gradient(circle at 22% 28%, rgba(230, 244, 255, 0.55) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 68% 64%, rgba(176, 208, 238, 0.4) 0 0.7px, transparent 1.3px),
+    radial-gradient(80% 58% at 50% 100%, rgba(216, 162, 74, 0.12), transparent 70%);
+  background-size: 190px 230px, 280px 320px, 100% 100%;
+  transition: transform 1.05s cubic-bezier(0.77, 0, 0.18, 1);
+  will-change: transform;
+}
+.stage-panel-left { left: 0; border-right: 1px solid rgba(216, 162, 74, 0.35); }
+.stage-panel-right { right: 0; }
+.stage-intro.is-open .stage-panel-left { transform: translateX(-102%); }
+.stage-intro.is-open .stage-panel-right { transform: translateX(102%); }
+.stage-intro.is-skip .stage-panel { transition-duration: 0.24s; }
+
+.stage-intro::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(216, 162, 74, 0.75) 45%, rgba(216, 162, 74, 0.45) 60%, transparent);
+  box-shadow: 0 0 28px rgba(216, 162, 74, 0.28);
+  transition: opacity 0.3s ease;
+}
+.stage-intro.is-open::after { opacity: 0; }
+
+.stage-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #eaf1f8;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+.stage-intro.is-visible .stage-copy { opacity: 1; transform: none; }
+.stage-intro.is-open .stage-copy { opacity: 0; transform: translateY(-8px); transition-duration: 0.35s; }
+.stage-kicker {
+  margin: 0;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 16px;
+  letter-spacing: 0.32em;
+  color: #d8a24a;
+}
+.stage-copy h2 {
+  margin: 16px 0 12px;
+  font-family: "Inter Light", "Segoe UI Light", "PingFang SC", "Microsoft YaHei Light", sans-serif;
+  font-size: 46px;
+  font-weight: 200;
+  letter-spacing: 0.05em;
+  line-height: 1.12;
+}
+.stage-sub { margin: 0; font-size: 18px; color: #93a6ba; letter-spacing: 0.04em; }
+.stage-hint {
+  margin: 40px 0 0;
+  font-size: 16px;
+  color: #6f8095;
+  letter-spacing: 0.12em;
+}
+@media (max-width: 600px) {
+  .stage-copy h2 { font-size: 34px; }
+  .stage-sub { font-size: 16px; }
+  .stage-kicker { font-size: 16px; }
+}
+
+/* 幕布文案与启幕后的内容入场 */
+body.matrix .stage-copy h2 { color: #f7fbf8; text-shadow: 0 0 28px rgba(216, 162, 74, 0.18); }
+body.matrix .stage-kicker { color: #e8b25c; }
+body.matrix .stage-copy { transition-duration: 0.35s; }
+html.intro-done body.matrix .wrap {
+  animation: page-enter 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.intro-done body.matrix .wrap { animation: none; }
+}
+html.intro-done body.matrix .wrap {
+  animation: page-enter 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both !important;
+}
+@keyframes content-rise {
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
+}
+html.intro-done body.matrix .wrap {
+  animation: content-rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both !important;
+}
+/* 幕布标题始终清晰，不依赖透明度动画 */
+body.matrix .stage-copy,
+body.matrix .stage-intro .stage-copy { opacity: 1; transform: none; }
+body.matrix .stage-copy h2 {
+  font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 300;
+  color: #ffffff;
+}
+body.matrix .stage-sub { color: #b7c8d8; }
+body.matrix .stage-panel { z-index: 1; }
+body.matrix .stage-copy { z-index: 3; }
+body.matrix .stage-intro::after { z-index: 2; }
+body.matrix .stage-intro::after {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 44%, transparent 58%, #000 62%, #000 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 44%, transparent 58%, #000 62%, #000 100%);
+}
+
+/* ===== 金色描边与镶嵌 ===== */
+
+/* 页面外框：双线 + 四角花纹 + 上下中央饰件 */
+.gold-frame {
+  position: fixed;
+  inset: 16px;
+  z-index: 100;
+  pointer-events: none;
+  border: 1px solid rgba(216, 162, 74, 0.42);
+  box-shadow:
+    inset 0 0 0 3px rgba(4, 6, 11, 0.55),
+    inset 0 0 0 4px rgba(216, 162, 74, 0.16),
+    0 0 36px rgba(0, 0, 0, 0.45);
+}
+.gold-frame .gold-corner {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  background: url("img/corner-gold.svg") center / contain no-repeat;
+  opacity: 0.92;
+}
+.gold-frame .tl { top: -3px; left: -3px; }
+.gold-frame .tr { top: -3px; right: -3px; transform: scaleX(-1); }
+.gold-frame .bl { bottom: -3px; left: -3px; transform: scaleY(-1); }
+.gold-frame .br { bottom: -3px; right: -3px; transform: scale(-1); }
+.gold-frame .gold-center {
+  position: absolute;
+  left: 50%;
+  width: 132px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: url("img/divider-gold.svg") center / contain no-repeat;
+  opacity: 0.9;
+}
+.gold-frame .top { top: -7px; }
+.gold-frame .bottom { bottom: -7px; }
+
+/* 卡片、画布：金色细边 + 内嵌双线 */
+body.matrix .card-link,
+body.matrix .card,
+body.matrix .stage {
+  position: relative;
+  border: 1px solid rgba(216, 162, 74, 0.34);
+  box-shadow:
+    inset 0 0 0 1px rgba(216, 162, 74, 0.1),
+    inset 0 0 0 7px rgba(216, 162, 74, 0.028),
+    0 0 28px rgba(0, 0, 0, 0.25);
+}
+body.matrix .card-link::after,
+body.matrix .card::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(216, 162, 74, 0.14);
+  background: none;
+  pointer-events: none;
+}
+
+/* 标题下方金色饰线 */
+body.matrix .page-head h1::after {
+  content: "";
+  display: block;
+  width: 132px;
+  height: 14px;
+  margin-top: 16px;
+  background: url("img/divider-gold.svg") left center / contain no-repeat;
+}
+body.matrix .page-head h1 { margin-bottom: 8px; }
+
+/* 顶栏与页脚：金线 + 内嵌微光 */
+body.matrix .topbar {
+  border-bottom: 1px solid rgba(216, 162, 74, 0.3);
+  background: linear-gradient(180deg, rgba(216, 162, 74, 0.04), transparent);
+}
+body.matrix .site-footer {
+  position: relative;
+  border-top: 1px solid rgba(216, 162, 74, 0.3);
+  background: linear-gradient(180deg, rgba(216, 162, 74, 0.035), transparent);
+}
+body.matrix .site-footer::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 132px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: url("img/divider-gold.svg") center / contain no-repeat;
+  opacity: 0.8;
+}
+
+/* 按钮：金边 + 内嵌线 */
+body.matrix .cta,
+body.matrix .controls button,
+body.matrix .transport button,
+body.matrix .demo-controls button {
+  border-color: rgba(216, 162, 74, 0.45);
+  box-shadow: inset 0 0 0 2px rgba(4, 6, 11, 0.35), inset 0 0 0 3px rgba(216, 162, 74, 0.16);
+}
+
+/* 背景：极淡的金色斜纹镶嵌 */
+body.matrix {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(216, 162, 74, 0.028) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(-45deg, rgba(216, 162, 74, 0.028) 0 1px, transparent 1px 30px),
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.38) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 65%, rgba(156, 199, 232, 0.3) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 40% 85%, rgba(255, 255, 255, 0.22) 0 1px, transparent 1.5px),
+    radial-gradient(1100px 720px at 82% -12%, rgba(44, 70, 102, 0.4), transparent 66%),
+    radial-gradient(900px 620px at 4% 10%, rgba(24, 40, 62, 0.45), transparent 70%);
+  background-size: 30px 30px, 30px 30px, 340px 280px, 460px 380px, 620px 520px, auto, auto;
+  background-attachment: fixed;
+}
+
+@media (max-width: 900px) {
+  .gold-frame { inset: 9px; }
+  .gold-frame .gold-corner { width: 52px; height: 52px; }
+  .gold-frame .gold-center { width: 96px; }
+  body.matrix .card-link::after,
+  body.matrix .card::after { inset: 5px; }
+}
+@media (max-width: 900px) {
+  .gold-frame .gold-corner { display: none; }
+  .gold-frame .gold-center { width: 84px; }
+}
+/* 幕布也带金色角花 */
+body.matrix .stage-intro { border: 1px solid rgba(216, 162, 74, 0.32); }
+body.matrix .stage-panel { overflow: hidden; }
+body.matrix .stage-panel::before,
+body.matrix .stage-panel::after {
+  content: "";
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  background: url("img/corner-gold.svg") center / contain no-repeat;
+  opacity: 0.9;
+  pointer-events: none;
+}
+body.matrix .stage-panel-left::before { top: 0; left: 0; }
+body.matrix .stage-panel-left::after { bottom: 0; left: 0; transform: rotate(180deg); }
+body.matrix .stage-panel-right::before { top: 0; right: 0; transform: scaleX(-1); }
+body.matrix .stage-panel-right::after { bottom: 0; right: 0; transform: scale(-1); }
+@media (max-width: 900px) {
+  body.matrix .stage-panel::before,
+  body.matrix .stage-panel::after { width: 52px; height: 52px; }
+}
+
+/* ============================================================
+   塔罗 / 星空终版主题
+   深靛底 + 羊皮纸文字 + 古金 + 灰蓝，标题衬线
+   ============================================================ */
+body.matrix {
+  --bg: #080a13;
+  --card: #0c101d;
+  --ink: #ece3cd;
+  --sub: #a89f8a;
+  --line: rgba(201, 164, 92, 0.28);
+  --accent: #c9a45c;
+  --accent-soft: rgba(201, 164, 92, 0.12);
+  --path: #e0b96b;
+  --new: #8fa6c9;
+  background-color: #080a13;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(236, 227, 207, 0.65) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(201, 164, 92, 0.55) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 45% 85%, rgba(143, 166, 201, 0.5) 0 1px, transparent 1.5px),
+    radial-gradient(1100px 720px at 72% -8%, rgba(201, 164, 92, 0.1), transparent 62%);
+  background-size: 340px 280px, 460px 380px, 620px 520px, auto;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+body.matrix .page-head h1,
+body.matrix .card h2,
+body.matrix .stage-intro h2,
+body.matrix .site-footer h2,
+body.matrix .home-nav .brand,
+body.matrix .page-nav a,
+body.matrix .card-link h2 {
+  font-family: "Cormorant Garamond", "Georgia", "Songti SC", "STSong", "SimSun", serif;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+body.matrix .page-head h1 {
+  color: #f4ead4;
+  font-size: clamp(38px, 4vw, 58px);
+  line-height: 1.08;
+  text-shadow: 0 0 34px rgba(201, 164, 92, 0.18);
+}
+
+body.matrix .page-head .subtitle { color: var(--sub); font-size: 17px; }
+body.matrix .card h2 { color: #e8d9b8; font-size: 17px; letter-spacing: 0.08em; }
+body.matrix .card-link h2 { color: #f2e7cf; font-size: 26px; }
+
+/* 面板：深靛色而不是灰黑 */
+body.matrix .stage { background: rgba(10, 14, 26, 0.72); border-color: var(--line); }
+body.matrix .card { background: rgba(10, 14, 26, 0.72); border-color: var(--line); }
+body.matrix .card-link { background: rgba(10, 14, 26, 0.78); border-color: var(--line); }
+
+/* 按钮：金线描边，主按钮金底墨字 */
+body.matrix button,
+body.matrix .btn,
+body.matrix .btn-primary,
+body.matrix .choose-btn {
+  border-color: var(--line);
+  color: #eadcc0;
+  background: rgba(201, 164, 92, 0.06);
+}
+body.matrix button.primary,
+body.matrix .btn-primary,
+body.matrix .cta {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #141018;
+}
+body.matrix input[type="range"]::-webkit-slider-thumb { background: var(--accent); }
+body.matrix select { background-color: #0c101d; color: #eadcc0; border-color: var(--line); }
+
+/* 树与图 */
+body.matrix #canvas-left .node-circle { stroke: var(--new); }
+body.matrix #canvas-left .node-value { fill: #dbe7f4; }
+body.matrix #canvas-left .edge { stroke: rgba(143, 166, 201, 0.3); }
+body.matrix #chart .chart-line-left { stroke: var(--new); }
+body.matrix #chart .chart-line-right { stroke: var(--accent); }
+body.matrix .legend-left { background: var(--new); }
+
+/* 首页卡片：罗马数字水印 */
+body.matrix.home .cards .card-link { position: relative; overflow: hidden; }
+body.matrix.home .cards .card-link::before {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  color: rgba(201, 164, 92, 0.16);
+  font-family: "Cormorant Garamond", "Georgia", "Songti SC", serif;
+  font-size: 64px;
+  line-height: 1;
+  pointer-events: none;
+}
+body.matrix.home .cards .card-link:nth-child(1)::before { content: "I"; }
+body.matrix.home .cards .card-link:nth-child(2)::before { content: "II"; }
+body.matrix.home .cards .card-link:nth-child(3)::before { content: "III"; }
+
+/* 金色外框与角花的层次：深靛底上更暖 */
+body.matrix .gold-frame { border-color: rgba(201, 164, 92, 0.6); }
+body.matrix .site-footer { border-top-color: rgba(201, 164, 92, 0.4); }
+
+/* ============================================================
+   塔罗启幕
+   ============================================================ */
+body.matrix .stage-intro {
+  background: radial-gradient(120% 90% at 50% 0%, #10162a 0%, #080a13 58%, #04060c 100%);
+}
+body.matrix .stage-panel {
+  background-color: #080a13;
+  background-image:
+    radial-gradient(circle at 25% 30%, rgba(236, 227, 207, 0.5) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 65% 70%, rgba(201, 164, 92, 0.5) 0 1px, transparent 1.5px),
+    radial-gradient(80% 60% at 70% 20%, rgba(201, 164, 92, 0.12), transparent 70%);
+  background-size: 220px 180px, 300px 240px, auto;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.6);
+}
+body.matrix .stage-panel-left { border-right: 1px solid rgba(201, 164, 92, 0.35); }
+body.matrix .stage-panel-right { border-left: 1px solid rgba(201, 164, 92, 0.35); }
+
+body.matrix .tarot-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  perspective: 1400px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+body.matrix .stage-intro.is-visible .tarot-stage { opacity: 1; transform: translateY(0); }
+
+body.matrix .tarot-card {
+  position: relative;
+  width: clamp(250px, 23vw, 300px);
+  aspect-ratio: 2 / 3;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg) scale(0.96);
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+body.matrix .stage-intro.is-flip .tarot-card { transform: rotateY(180deg) scale(1); }
+body.matrix .stage-intro.is-open .tarot-stage { opacity: 0; transform: translateY(-18px) scale(1.04); transition-delay: 0.15s; }
+body.matrix .stage-intro.is-open .tarot-card { transform: rotateY(180deg) scale(1.04); }
+body.matrix .stage-intro.is-skip .tarot-stage { transition-duration: 0.22s; }
+
+body.matrix .tarot-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(201, 164, 92, 0.35), 0 0 42px rgba(201, 164, 92, 0.18);
+}
+
+body.matrix .tarot-back {
+  background-color: #10162a;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201, 164, 92, 0.18) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(-45deg, rgba(201, 164, 92, 0.18) 0 1px, transparent 1px 18px),
+    radial-gradient(circle at 50% 45%, rgba(201, 164, 92, 0.2), transparent 45%);
+  border: 1px solid var(--accent);
+  box-shadow: inset 0 0 0 6px #10162a, inset 0 0 0 7px rgba(201, 164, 92, 0.7), 0 40px 90px rgba(0, 0, 0, 0.7);
+}
+
+body.matrix .tarot-front {
+  transform: rotateY(180deg);
+  background: #efe4cc;
+  color: #2a2419;
+  border: 1px solid #8a6a34;
+  box-shadow: inset 0 0 0 6px #efe4cc, inset 0 0 0 7px rgba(138, 106, 52, 0.65), 0 40px 90px rgba(0, 0, 0, 0.7);
+  padding: 26px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+body.matrix .tarot-back::before,
+body.matrix .tarot-back::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(201, 164, 92, 0.5);
+}
+body.matrix .tarot-back::after { inset: 26px; border-style: dotted; opacity: 0.7; }
+body.matrix .tarot-seal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 42px;
+  text-shadow: 0 0 22px rgba(201, 164, 92, 0.65);
+}
+body.matrix .tarot-back i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  opacity: 0.85;
+}
+body.matrix .tarot-back i:nth-of-type(1) { top: 34px; left: 34px; }
+body.matrix .tarot-back i:nth-of-type(2) { top: 34px; right: 34px; }
+body.matrix .tarot-back i:nth-of-type(3) { bottom: 34px; left: 34px; }
+body.matrix .tarot-back i:nth-of-type(4) { bottom: 34px; right: 34px; }
+
+body.matrix .tarot-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: #6d5428;
+}
+body.matrix .tarot-numeral {
+  font-family: "Cormorant Garamond", "Georgia", "Songti SC", serif;
+  font-size: 30px;
+  line-height: 1;
+  color: #8a6a34;
+}
+body.matrix .tarot-art { width: 78%; margin: 8px 0 2px; }
+body.matrix .tarot-art svg { width: 100%; height: auto; display: block; }
+body.matrix .tarot-bottom { margin-top: 2px; }
+body.matrix .tarot-kicker {
+  display: block;
+  font-size: 16px;
+  letter-spacing: 0.32em;
+  color: #8a6a34;
+  margin-bottom: 4px;
+}
+body.matrix .tarot-bottom h2 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.25;
+  color: #1f1a12;
+  font-weight: 600;
+}
+body.matrix .tarot-bottom p {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #5b4a30;
+}
+body.matrix .tarot-rule {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8a6a34;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+}
+body.matrix .tarot-rule::before,
+body.matrix .tarot-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: rgba(138, 106, 52, 0.5);
+}
+body.matrix .tarot-rule span { white-space: nowrap; font-size: 16px; letter-spacing: 0.06em; }
+body.matrix .tarot-hint {
+  margin: 4px 0 0;
+  color: rgba(236, 227, 207, 0.62);
+  font-size: 16px;
+  letter-spacing: 0.24em;
+}
+
+@media (max-width: 640px) {
+  body.matrix .tarot-card { width: min(70vw, 260px); }
+  body.matrix .tarot-bottom h2 { font-size: 21px; }
+  body.matrix .tarot-rule span { font-size: 16px; }
+  body.matrix .tarot-hint { font-size: 16px; }
+}
+
+
+/* ============================================================
+   最终规范：正文宋体、标题楷书、配色只用蓝与金
+   ============================================================ */
+body.matrix,
+body.matrix p,
+body.matrix li,
+body.matrix label,
+body.matrix span,
+body.matrix small,
+body.matrix a,
+body.matrix button,
+body.matrix .btn,
+body.matrix .choose-btn,
+body.matrix input,
+body.matrix select,
+body.matrix .param,
+body.matrix .metric,
+body.matrix .status-note,
+body.matrix .card,
+body.matrix .card-link {
+  font-family: "Songti SC", "STSong", "SimSun", "宋体", serif;
+}
+
+body.matrix .page-head h1,
+body.matrix .card h2,
+body.matrix .card-link h2,
+body.matrix .site-footer h2,
+body.matrix .home-nav .brand,
+body.matrix .page-nav a,
+body.matrix .stage-intro h2,
+body.matrix .tarot-bottom h2,
+body.matrix .tarot-numeral,
+body.matrix .tarot-arcana {
+  font-family: "KaiTi", "STKaiti", "Kaiti SC", "楷体", "KaiTi_GB2312", serif;
+  font-weight: 600;
+}
+
+body.matrix svg text,
+body.matrix .node-value,
+body.matrix .node-interval,
+body.matrix .candidate-tag {
+  font-family: "Songti SC", "STSong", "SimSun", "宋体", serif !important;
+}
+
+/* 只有蓝与金：正文用旧金，次要信息用灰蓝 */
+body.matrix {
+  --bg: #050a18;
+  --card: #091224;
+  --ink: #efe2c0;
+  --sub: #b6a06a;
+  --accent: #c9a24a;
+  --accent-strong: #e0bd72;
+  --path: #e3bf6a;
+  --new: #7fa8d9;
+  --line: rgba(201, 162, 74, 0.34);
+  --accent-soft: rgba(201, 162, 74, 0.14);
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+body.matrix .page-head h1 { color: #f0dfb4; }
+body.matrix .card h2 { color: #e6c87e; }
+body.matrix .card-link h2 { color: #f0e0bb; }
+body.matrix .subtitle,
+body.matrix .howto,
+body.matrix .card p,
+body.matrix .card li,
+body.matrix .param label,
+body.matrix .metric-label,
+body.matrix .site-footer p,
+body.matrix .site-footer a,
+body.matrix .page-nav a {
+  color: var(--ink);
+}
+body.matrix .muted,
+body.matrix .status-note,
+body.matrix .hint,
+body.matrix .page-head .kicker {
+  color: var(--sub);
+}
+
+body.matrix .stage,
+body.matrix .card,
+body.matrix .card-link {
+  background: rgba(9, 18, 36, 0.78);
+  border-color: var(--line);
+}
+
+body.matrix button,
+body.matrix .btn,
+body.matrix .choose-btn,
+body.matrix select {
+  background: rgba(201, 162, 74, 0.06);
+  border-color: var(--line);
+  color: #f0e2c0;
+}
+body.matrix button.primary,
+body.matrix .btn-primary,
+body.matrix .cta {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #081020;
+}
+body.matrix .cta:hover { background: var(--accent-strong); }
+
+body.matrix input[type="range"] { background: rgba(127, 168, 217, 0.25); }
+body.matrix input[type="range"]::-webkit-slider-thumb { background: var(--accent); }
+
+/* 判定态只用蓝 / 金 */
+body.matrix .choose-btn.is-correct { background: var(--accent); border-color: var(--accent); color: #081020; }
+body.matrix .choose-btn.is-wrong { background: rgba(127, 168, 217, 0.16); border-color: var(--new); color: #dbe6f5; }
+body.matrix #panel-feedback.ok { background: rgba(201, 162, 74, 0.16); color: #f0dfb4; border-left-color: var(--accent); }
+body.matrix #panel-feedback.warn { background: rgba(201, 162, 74, 0.1); color: #e6d3a2; border-left-color: var(--accent); }
+body.matrix #panel-feedback.bad { background: rgba(127, 168, 217, 0.14); color: #cfe0f4; border-left-color: var(--new); }
+body.matrix .check-line.ok { color: #e6c87e; }
+body.matrix .check-line.bad { color: #bcd2ec; }
+body.matrix .check-line.warn { color: #d8c08a; }
+
+body.matrix .node-circle.is-target { stroke: var(--accent); fill: rgba(201, 162, 74, 0.14); }
+body.matrix .node-circle.is-new { fill: var(--new); stroke: var(--new); }
+body.matrix .node-circle.is-candidate-a { stroke: #c9a24a; fill: rgba(201, 162, 74, 0.14); }
+body.matrix .node-circle.is-candidate-b { stroke: #7fa8d9; fill: rgba(127, 168, 217, 0.14); }
+body.matrix .node-circle.is-candidate-c { stroke: #e0bd72; fill: rgba(224, 189, 114, 0.1); }
+body.matrix .candidate-tag.key-a { fill: #c9a24a; }
+body.matrix .candidate-tag.key-b { fill: #7fa8d9; }
+body.matrix .candidate-tag.key-c { fill: #e0bd72; }
+body.matrix .pointer-line.candidate { stroke: #7fa8d9; }
+
+body.matrix #canvas-left .node-circle { stroke: #7fa8d9; }
+body.matrix #canvas-left .node-value { fill: #d7e5f6; }
+body.matrix #canvas-left .edge { stroke: rgba(127, 168, 217, 0.4); }
+body.matrix #canvas-right .node-circle { stroke: #c9a24a; }
+body.matrix #chart .chart-line-left { stroke: #7fa8d9; }
+body.matrix #chart .chart-line-right { stroke: #c9a24a; }
+body.matrix .legend-left { background: #7fa8d9; }
+
+/* 塔罗牌：深蓝牌面 + 金线，不再用米色纸 */
+body.matrix .tarot-front {
+  background: #0a1428;
+  color: #efe2c0;
+  border-color: rgba(201, 162, 74, 0.85);
+  box-shadow: inset 0 0 0 6px #0a1428, inset 0 0 0 7px rgba(201, 162, 74, 0.7), 0 40px 90px rgba(0, 0, 0, 0.75);
+}
+body.matrix .tarot-top { color: #c9a24a; }
+body.matrix .tarot-numeral,
+body.matrix .tarot-kicker,
+body.matrix .tarot-rule { color: #d8b872; }
+body.matrix .tarot-bottom h2 { color: #f2e2b6; }
+body.matrix .tarot-bottom p { color: #bfd0e8; }
+body.matrix .tarot-rule::before,
+body.matrix .tarot-rule::after { background: rgba(201, 162, 74, 0.55); }
+body.matrix .tarot-hint { color: rgba(239, 226, 192, 0.7); }
+body.matrix .tarot-stage { opacity: 1; transform: none; }
+
+/* 全站宋体：正文、标题、UI 文本统一宋体，数字/区间保留等宽 */
+body.matrix,
+body.matrix .page-head h1,
+body.matrix .stage-copy h2,
+body.matrix .card h2,
+body.matrix .card-link h2,
+body.matrix .feature-title,
+body.matrix .stage-kicker,
+body.matrix .stage-sub {
+  font-family: "Songti SC", "STSong", "SimSun", "宋体", serif;
+}
+body.matrix .page-head h1 { font-weight: 700; letter-spacing: 0.01em; }
+html.intro-pending body.matrix .wrap { visibility: hidden; }
+body.matrix .tarot-bottom h2,
+body.matrix .tarot-bottom h2 * {
+  font-family: "Songti SC", "STSong", "SimSun", "Songti TC", serif !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+/* 启幕期间先隐藏页面金色外框，避免与幕布角花叠成两层 */
+html.intro-active .gold-frame { opacity: 0; visibility: hidden; }
+.gold-frame { transition: opacity 0.45s ease; }
+/* 左下角花只做垂直翻转，旋转 180° 会把角移到面板内部 */
+body.matrix .stage-panel-left::after { transform: scaleY(-1); }
+
+/* ===== Lower 2DMV 配色：深靛黑 + 冷紫/青蓝 + 淡紫白 ===== */
+body.matrix {
+  --bg: #05060f;
+  --card: #0b0b19;
+  --ink: #ece9f7;
+  --sub: #a7a3c4;
+  --accent: #b89cff;
+  --accent-strong: #d3c2ff;
+  --path: #8fe3ff;
+  --new: #ff9ed2;
+  --line: rgba(176, 160, 220, 0.26);
+  --accent-soft: rgba(184, 156, 255, 0.14);
+}
+
+/* 标题/正文统一宋体（彻底去掉楷书） */
+body.matrix,
+body.matrix .page-head h1,
+body.matrix .card h2,
+body.matrix .card-link h2,
+body.matrix .site-footer h2,
+body.matrix .home-nav .brand,
+body.matrix .page-nav a,
+body.matrix .stage-intro h2,
+body.matrix .tarot-bottom h2,
+body.matrix .tarot-numeral,
+body.matrix .tarot-arcana,
+body.matrix .feature-title {
+  font-family: "Songti SC", "STSong", "SimSun", "宋体", serif;
+}
+
+body.matrix .page-head h1 { color: #f4f0ff; }
+body.matrix .card h2 { color: #cbb8ff; }
+body.matrix .card-link h2 { color: #f1ecff; }
+body.matrix .page-head .subtitle,
+body.matrix .card p,
+body.matrix .card li,
+body.matrix .param label,
+body.matrix .metric-label,
+body.matrix .site-footer p,
+body.matrix .site-footer a,
+body.matrix .page-nav a { color: var(--ink); }
+
+body.matrix .stage,
+body.matrix .card,
+body.matrix .card-link {
+  background: rgba(9, 9, 20, 0.72);
+  border-color: var(--line);
+  box-shadow:
+    inset 0 0 0 1px rgba(184, 156, 255, 0.08),
+    inset 0 0 0 7px rgba(184, 156, 255, 0.02);
+}
+body.matrix .card-link::after,
+body.matrix .card::after { border-color: rgba(184, 156, 255, 0.13); }
+body.matrix .topbar {
+  border-bottom-color: rgba(176, 160, 220, 0.28);
+  background: linear-gradient(180deg, rgba(184, 156, 255, 0.05), transparent);
+}
+body.matrix .site-footer {
+  border-top-color: rgba(176, 160, 220, 0.28);
+  background: linear-gradient(180deg, rgba(184, 156, 255, 0.04), transparent);
+}
+
+body.matrix button,
+body.matrix .btn,
+body.matrix .choose-btn,
+body.matrix select {
+  background: rgba(184, 156, 255, 0.06);
+  border-color: rgba(184, 156, 255, 0.24);
+  color: #ece9f7;
+}
+body.matrix button.primary,
+body.matrix .btn-primary,
+body.matrix .cta {
+  background: rgba(184, 156, 255, 0.18);
+  border-color: rgba(184, 156, 255, 0.6);
+  color: #f6f2ff;
+}
+body.matrix .cta:hover { background: rgba(184, 156, 255, 0.28); }
+body.matrix .cta,
+body.matrix .controls button,
+body.matrix .transport button,
+body.matrix .demo-controls button {
+  border-color: rgba(184, 156, 255, 0.35);
+  box-shadow: inset 0 0 0 2px rgba(5, 6, 15, 0.35), inset 0 0 0 3px rgba(184, 156, 255, 0.09);
+}
+
+body.matrix input[type="range"] { background: rgba(184, 156, 255, 0.22); }
+body.matrix input[type="range"]::-webkit-slider-thumb { background: var(--accent); }
+
+body.matrix .choose-btn.is-correct { background: var(--accent); border-color: var(--accent); color: #0a0614; }
+body.matrix .choose-btn.is-wrong { background: rgba(255, 158, 210, 0.16); border-color: var(--new); color: #ffe0f0; }
+body.matrix #panel-feedback.ok { background: rgba(184, 156, 255, 0.16); color: #e7dcff; border-left-color: var(--accent); }
+body.matrix #panel-feedback.warn { background: rgba(143, 227, 255, 0.1); color: #d6f4ff; border-left-color: var(--path); }
+body.matrix #panel-feedback.bad { background: rgba(255, 158, 210, 0.14); color: #ffd9ec; border-left-color: var(--new); }
+body.matrix .check-line.ok { color: #cbb8ff; }
+body.matrix .check-line.bad { color: #ffb8dd; }
+body.matrix .check-line.warn { color: #a9e8ff; }
+
+body.matrix .node-circle.is-target { stroke: var(--accent); fill: rgba(184, 156, 255, 0.14); }
+body.matrix .node-circle.is-new { fill: var(--new); stroke: var(--new); }
+body.matrix .node-circle.is-candidate-a { stroke: #b89cff; fill: rgba(184, 156, 255, 0.14); }
+body.matrix .node-circle.is-candidate-b { stroke: #8fe3ff; fill: rgba(143, 227, 255, 0.14); }
+body.matrix .node-circle.is-candidate-c { stroke: #ff9ed2; fill: rgba(255, 158, 210, 0.12); }
+body.matrix .candidate-tag.key-a { fill: #b89cff; }
+body.matrix .candidate-tag.key-b { fill: #8fe3ff; }
+body.matrix .candidate-tag.key-c { fill: #ff9ed2; }
+body.matrix .pointer-line.candidate { stroke: #8fe3ff; }
+
+body.matrix #canvas-left .node-circle { stroke: #8fe3ff; }
+body.matrix #canvas-left .node-value { fill: #d8f6ff; }
+body.matrix #canvas-left .edge { stroke: rgba(143, 227, 255, 0.4); }
+body.matrix #canvas-right .node-circle { stroke: #b89cff; }
+body.matrix #chart .chart-line-left { stroke: #8fe3ff; }
+body.matrix #chart .chart-line-right { stroke: #b89cff; }
+body.matrix .legend-left { background: #8fe3ff; }
+body.matrix .legend-right { background: #b89cff; }
+
+/* 背景斜纹与星云改成冷紫/青蓝，减弱暖色 */
+body.matrix {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(184, 156, 255, 0.03) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(-45deg, rgba(143, 227, 255, 0.025) 0 1px, transparent 1px 30px),
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.38) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 65%, rgba(143, 227, 255, 0.3) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 40% 85%, rgba(255, 255, 255, 0.22) 0 1px, transparent 1.5px),
+    radial-gradient(1100px 720px at 82% -12%, rgba(80, 62, 150, 0.45), transparent 66%),
+    radial-gradient(900px 620px at 4% 10%, rgba(30, 52, 96, 0.45), transparent 70%);
+  background-size: 30px 30px, 30px 30px, 340px 280px, 460px 380px, 620px 520px, auto, auto;
+}
+/* 卡片统一实底，避免背景星云把三张卡染成不同颜色 */
+body.matrix .cards .card-link,
+body.matrix .card {
+  background: rgba(9, 9, 20, 0.95);
+}
+
+/* 移动端标题收窄，避免「有序性是怎么被维护的」溢出 */
+@media (max-width: 640px) {
+  body.matrix .page-head h1 { font-size: 34px; line-height: 1.25; }
+  body.matrix .page-head h1 .keep { display: block; white-space: nowrap; }
+}
+
+/* ============================================================
+   Lower 塔罗牌：冷紫牌面、青蓝星轨，去掉暖金
+   ============================================================ */
+body.matrix .stage-intro {
+  background: radial-gradient(120% 90% at 50% 0%, #15102c 0%, #0a0715 58%, #04030a 100%);
+  border-color: rgba(184, 156, 255, 0.28);
+}
+body.matrix .stage-panel {
+  background-color: #07050f;
+  background-image:
+    radial-gradient(circle at 25% 30%, rgba(211, 194, 255, 0.5) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 65% 70%, rgba(143, 227, 255, 0.45) 0 1px, transparent 1.5px),
+    radial-gradient(80% 60% at 70% 20%, rgba(184, 156, 255, 0.16), transparent 70%);
+  background-size: 220px 180px, 300px 240px, auto;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.65);
+}
+body.matrix .stage-panel-left { border-right-color: rgba(184, 156, 255, 0.34); }
+body.matrix .stage-panel-right { border-left-color: rgba(184, 156, 255, 0.34); }
+body.matrix .stage-panel::before,
+body.matrix .stage-panel::after {
+  filter: hue-rotate(208deg) saturate(0.55) brightness(1.15);
+}
+body.matrix .stage-copy h2 { color: #f3eeff; text-shadow: 0 0 30px rgba(184, 156, 255, 0.22); }
+body.matrix .stage-kicker { color: #b89cff; }
+body.matrix .stage-hint { color: rgba(214, 207, 238, 0.6); }
+
+body.matrix .tarot-face {
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(184, 156, 255, 0.45), 0 0 48px rgba(184, 156, 255, 0.22);
+}
+body.matrix .tarot-back {
+  background-color: #100a22;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(184, 156, 255, 0.22) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(-45deg, rgba(143, 227, 255, 0.14) 0 1px, transparent 1px 18px),
+    radial-gradient(circle at 50% 45%, rgba(184, 156, 255, 0.28), transparent 46%);
+  border-color: rgba(211, 194, 255, 0.85);
+  box-shadow: inset 0 0 0 6px #100a22, inset 0 0 0 7px rgba(211, 194, 255, 0.6), 0 40px 90px rgba(0, 0, 0, 0.75);
+}
+body.matrix .tarot-back::before,
+body.matrix .tarot-back::after { border-color: rgba(184, 156, 255, 0.55); }
+body.matrix .tarot-back::after { border-color: rgba(143, 227, 255, 0.4); }
+body.matrix .tarot-seal { color: #d3c2ff; text-shadow: 0 0 24px rgba(184, 156, 255, 0.8); }
+body.matrix .tarot-back i { background: #b89cff; box-shadow: 0 0 12px rgba(184, 156, 255, 0.7); }
+
+body.matrix .tarot-front {
+  background: linear-gradient(160deg, #191331 0%, #0b0818 62%, #06040d 100%);
+  color: #ece9f7;
+  border-color: rgba(184, 156, 255, 0.55);
+  box-shadow: inset 0 0 0 6px #0d0919, inset 0 0 0 7px rgba(184, 156, 255, 0.45), 0 40px 90px rgba(0, 0, 0, 0.78);
+}
+body.matrix .tarot-top { color: #a99fc6; }
+body.matrix .tarot-numeral { color: #d3c2ff; }
+body.matrix .tarot-kicker { color: #b89cff; }
+body.matrix .tarot-bottom h2 { color: #f4efff; }
+body.matrix .tarot-bottom p { color: #aaa2c2; }
+body.matrix .tarot-rule { color: #a99fc6; }
+body.matrix .tarot-rule::before,
+body.matrix .tarot-rule::after { background: rgba(184, 156, 255, 0.45); }
+body.matrix .tarot-hint { color: rgba(211, 204, 235, 0.62); }
+
+/* ============================================================
+   收束：三页之后的结束段落
+   ============================================================ */
+body.matrix .ending {
+  position: relative;
+  margin-top: 72px;
+  padding: 88px 0 72px;
+  border-top: 1px solid rgba(184, 156, 255, 0.28);
+  overflow: hidden;
+}
+body.matrix .ending::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 46vw;
+  height: 46vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 156, 255, 0.18), rgba(143, 227, 255, 0.06) 42%, transparent 68%);
+  pointer-events: none;
+}
+body.matrix .ending::after {
+  content: "";
+  position: absolute;
+  right: -140px;
+  top: -120px;
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(184, 156, 255, 0.22);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(143, 227, 255, 0.04);
+  pointer-events: none;
+}
+body.matrix .ending-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+body.matrix .ending-kicker {
+  margin: 0 0 18px;
+  color: #b89cff;
+  font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  font-size: 16px;
+  letter-spacing: 0.24em;
+}
+body.matrix .ending h2 {
+  margin: 0 0 20px;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.2vw, 54px);
+  line-height: 1.18;
+  color: #f2edff;
+  font-weight: 600;
+}
+body.matrix .ending-copy {
+  max-width: 52ch;
+  margin: 0 0 30px;
+  color: #aaa2c2;
+  font-size: 17px;
+  line-height: 1.85;
+}
+body.matrix .ending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+}
+body.matrix .ending-actions a {
+  color: #d3c2ff;
+  font-size: 16px;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(184, 156, 255, 0.4);
+  padding-bottom: 5px;
+}
+body.matrix .ending-actions a:hover { color: #fff; border-bottom-color: #8fe3ff; }
+body.matrix .ending-actions .ending-primary {
+  padding: 12px 20px;
+  border: 1px solid rgba(211, 194, 255, 0.7);
+  background: rgba(184, 156, 255, 0.16);
+  color: #f4efff;
+}
+body.matrix .ending-actions .ending-primary:hover { background: rgba(184, 156, 255, 0.28); }
+body.matrix .ending-mark {
+  position: absolute;
+  right: 9%;
+  bottom: 18%;
+  color: rgba(211, 194, 255, 0.28);
+  font-size: 88px;
+  line-height: 1;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  body.matrix .ending { padding: 64px 0 56px; margin-top: 48px; }
+  body.matrix .ending-mark { right: 6%; font-size: 56px; }
+  body.matrix .ending::after { width: 260px; height: 260px; right: -110px; top: -80px; }
+}
+/* 结束段落更饱满：标题两行、主按钮实底、页脚信息并入 */
+body.matrix .ending h2 { max-width: 24ch; font-size: clamp(32px, 4vw, 50px); }
+body.matrix .ending-actions .ending-primary {
+  background: #b89cff;
+  border-color: #b89cff;
+  color: #0b0718;
+  font-weight: 600;
+}
+body.matrix .ending-actions .ending-primary:hover {
+  background: #d3c2ff;
+  border-color: #d3c2ff;
+}
+body.matrix .ending-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin: 40px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(184, 156, 255, 0.22);
+  color: #807a98;
+  font-size: 16px;
+}
+@media (max-width: 760px) {
+  body.matrix .ending h2 { font-size: 32px; }
+  body.matrix .ending-actions { gap: 16px 20px; }
+  body.matrix .ending-meta { margin-top: 32px; }
+}
+/* 收束段落做成独立面板，避免背后的星系干扰文字 */
+body.matrix .ending {
+  margin: 88px 0 32px;
+  padding: 72px 64px 56px;
+  border: 1px solid rgba(184, 156, 255, 0.26);
+  background:
+    radial-gradient(120% 130% at 82% 0%, rgba(184, 156, 255, 0.14), transparent 58%),
+    rgba(7, 6, 16, 0.93);
+}
+@media (max-width: 760px) {
+  body.matrix .ending { margin: 56px 0 24px; padding: 44px 26px 38px; }
+}
+@media (max-width: 760px) {
+  body.matrix .ending h2 { font-size: 30px; }
+}
+
+/* ============================================================
+   一屏布局：压缩页头、侧栏改为双列、画布限高
+   ============================================================ */
+body.matrix .topbar { padding: 12px 0; }
+body.matrix .page-head { margin: 16px 0 12px; }
+body.matrix .page-head h1 { font-size: clamp(30px, 2.8vw, 38px); line-height: 1.1; margin: 0 0 4px; }
+body.matrix .page-head h1::after { display: none; }
+body.matrix .page-head .subtitle { font-size: 16px; margin: 0; }
+body.matrix .layout { margin-top: 0; gap: 14px; grid-template-columns: minmax(0, 1fr) 380px; align-items: stretch; }
+body.matrix .side { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+body.matrix .side .card { padding: 12px 14px; }
+body.matrix .side .card h2 { font-size: 16px; margin: 0 0 6px; letter-spacing: 0.02em; }
+body.matrix .page-nav { margin-top: 12px; padding-top: 10px; }
+body.matrix .stage { padding: 14px; }
+
+/* d1/d2：侧栏 2×2 / 2×3，步骤列表压成行内 */
+body.d1 .side,
+body.d2 .side { grid-auto-rows: min-content; }
+body.d2 #panel-steps { display: flex; flex-wrap: wrap; gap: 2px 14px; padding-left: 0; list-style: none; }
+body.d2 #panel-steps li { font-size: 16px; }
+body.d2 #panel-choose { grid-column: 1 / -1; }
+
+/* d3：侧栏 2 列，画布与折线限高 */
+body.d3 .side { grid-template-columns: 1fr 1fr; }
+body.d3 .side > .card:first-child { grid-row: span 2; }
+body.d3 .stage { display: flex; flex-direction: column; gap: 8px; }
+body.d3 .canvases { gap: 8px; }
+body.d3 .canvases svg { height: 200px; }
+body.d3 .metrics { gap: 8px; }
+body.d3 .chart-block { margin-top: 4px; }
+body.d3 #chart { height: 190px; }
+body.d3 .chart-note { display: none; }
+body.d3 .transport { margin-top: 2px; }
+
+/* 结束页：固定层，不占页面高度 */
+html.ending-lock, html.ending-lock body { overflow: hidden !important; }
+body.matrix .ending-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgba(4, 3, 10, 0.86);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+body.matrix .ending-screen.is-open { opacity: 1; visibility: visible; }
+body.matrix .ending-screen .ending {
+  position: relative;
+  width: min(880px, 100%);
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+  margin: 0;
+  padding: 64px 64px 48px;
+  border: 1px solid rgba(184, 156, 255, 0.32);
+  background:
+    radial-gradient(120% 130% at 82% 0%, rgba(184, 156, 255, 0.16), transparent 58%),
+    rgba(8, 7, 18, 0.97);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+body.matrix .ending-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(184, 156, 255, 0.4);
+  background: transparent;
+  color: #d3c2ff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+body.matrix .ending-open {
+  margin-left: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(184, 156, 255, 0.45);
+  background: rgba(184, 156, 255, 0.12);
+  color: #d3c2ff;
+  font-size: 16px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  body.matrix .layout { grid-template-columns: 1fr; }
+  body.matrix .side,
+  body.d3 .side { grid-template-columns: 1fr 1fr; }
+  body.d3 .side > .card:first-child { grid-row: auto; }
+}
+@media (max-width: 640px) {
+  body.matrix .side,
+  body.d3 .side { grid-template-columns: 1fr; }
+  body.d3 .canvases svg { height: 180px; }
+  body.matrix .ending-screen { padding: 14px; }
+  body.matrix .ending-screen .ending { padding: 42px 24px 32px; }
+}
+/* 参数滑杆压成两行：标签/读数一行，滑杆一行 */
+body.matrix #params .param {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 8px;
+  margin-bottom: 6px;
+}
+body.matrix #params .param label { grid-column: 1; margin: 0; font-size: 16px; }
+body.matrix #params .param .readout { grid-column: 2; font-size: 20px; line-height: 1; }
+body.matrix #params .param input[type="range"] { grid-column: 1 / -1; margin: 2px 0 0; }
+body.matrix .side .card .controls { margin-top: 8px; }
+body.matrix .side .card .controls button { min-height: 36px; padding: 7px 12px; font-size: 16px; }
+body.d3 .side > .card:first-child { grid-row: auto; }
+body.matrix .metrics .metric { padding: 8px 10px; }
+body.matrix .metrics .metric-value { font-size: 20px; }
+body.d3 .stage { padding: 10px; gap: 6px; }
+body.d3 .chart-block { padding-top: 4px; }
+body.d3 .transport { padding: 8px 10px; }
+/* 一屏收束：d2/d3 参数说明不占正文高度，步骤列表两列 */
+body.matrix #params .param .hint { display: none; }
+body.d2 #panel-steps ol { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+body.d2 #panel-steps li { margin: 0; }
+body.matrix .side .card .controls button { min-height: 32px; padding: 5px 8px; }
+body.d3 #chart { height: 170px !important; }
+body.d3 .metrics .metric { padding: 6px 8px; }
+body.d3 .metrics .metric-value { font-size: 18px; }
+/* 一屏收束第二轮 */
+body.d2 #panel-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+}
+body.matrix .page-head { margin-bottom: 10px; }
+body.matrix .page-nav { margin-top: 12px; }
+body.d3 .canvases svg { height: 180px; }
+body.d3 #chart { height: 160px !important; }
+body.d3 .transport { padding: 6px 10px; }
+/* 一屏收束第三轮 */
+body.matrix .side .card h2 { margin-bottom: 6px; }
+body.matrix .side .card p { line-height: 1.55; margin: 4px 0; }
+body.d1 #params .controls { gap: 6px; }
+body.matrix #params .controls button { padding: 4px 6px; min-height: 34px; }
+body.d2 #panel-steps li { padding: 2px 0; line-height: 1.5; }
+body.d3 .canvases svg { height: 160px; }
+body.d3 #chart { height: 150px !important; }
+body.d3 .metrics .metric { padding: 5px 7px; }
+body.d3 .stage { padding: 8px; gap: 5px; }
+/* 一屏收束第四轮 */
+body.d1 .side .card .controls { gap: 6px; }
+body.d1 .side .card .controls button { padding: 4px 6px; min-height: 34px; font-size: 16px; }
+body.d2 .side > .card:has(#panel-steps) { display: none; }
+body.d3 .canvases svg { height: 145px; }
+body.d3 #chart { height: 130px !important; }
+body.d3 .metrics .metric { padding: 4px 7px; }
+body.d3 .metrics .metric-value { font-size: 17px; }
+body.d3 .stage { padding: 6px; gap: 4px; }
+body.d3 .transport { padding: 5px 8px; }
+/* 一屏收束第五轮 */
+body.d1 .side .card .controls { gap: 5px; }
+body.d1 .side .card .controls button { padding: 3px 4px; }
+body.d3 .canvases svg { height: 140px; }
+body.d3 #chart { height: 120px !important; }
+body.d3 .transport { padding: 4px 8px; }
+body.matrix .page-nav { margin-top: 8px; }
+body.d3 #chart { height: 110px !important; }
+/* d3 一屏重排：树图与折线都保留可读高度 */
+body.d3 .canvases svg { height: 150px; }
+body.d3 #chart { height: 180px !important; }
+body.d3 .metrics .metric { padding: 5px 8px; }
+body.d3 .metrics .metric-value { font-size: 18px; }
+body.d3 .transport { padding: 5px 8px; }
+body.d3 .page-head h1 { font-size: 44px; }
+body.d3 .page-head { margin-bottom: 8px; }
+/* d3 读数压成一行，把高度让给折线图 */
+body.d3 .metrics { gap: 8px; }
+body.d3 .metrics .metric {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 8px;
+}
+body.d3 .metrics .metric-label { white-space: nowrap; }
+body.d3 .metrics .metric-unit { display: none; }
+body.d3 .metrics .metric-value { font-size: 18px; line-height: 1.2; }
+body.d3 .canvases svg { height: 145px; }
+body.d3 #chart { height: 158px !important; }
+/* d3 读数改为一行，把高度让给两棵树与折线图 */
+body.d3 .metrics {
+  display: flex;
+  gap: 20px;
+  padding: 0 2px;
+  background: none;
+  border: 0;
+}
+body.d3 .metrics .metric {
+  flex: 0 1 auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  gap: 6px;
+}
+body.d3 .metrics .metric-label { Font-size: 16px; }
+body.d3 .metrics .metric-value { font-size: 18px; }
+body.d3 .canvases svg { height: 170px; }
+body.d3 #chart { height: 190px !important; }
+body.d3 .chart-block { gap: 4px; }
+body.d3 .side .hint { display: none; }
+body.d3 .canvases svg { height: 160px; }
+body.d3 #chart { height: 180px !important; }
+body.d3 .transport { padding: 4px 8px; }
+body.d3 .stage { gap: 3px; }
+body.d3 #chart { height: 176px !important; }
+/* 第三幕折线图默认收起，点「折线图」放大查看 */
+body.d3 .chart-block { display: none; }
+body.d3.chart-open .chart-peer {
+  position: fixed;
+  z-index: 10002;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(1040px, 92vw);
+  height: min(660px, 86vh);
+  padding: 26px 28px 22px;
+  background: rgba(7, 6, 16, 0.97);
+  border: 1px solid rgba(184, 156, 255, 0.42);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+}
+body.d3.chart-open .chart-peer #chart { height: auto !important; flex: 1; min-height: 0; }
+body.d3 .chart-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: rgba(3, 2, 10, 0.86);
+}
+body.d3.chart-open .chart-backdrop { display: block; }
+body.d3 .chart-toggle {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid rgba(184, 156, 255, 0.35);
+  background: rgba(184, 156, 255, 0.1);
+  color: #d3c2ff;
+  font-size: 16px;
+}
+body.d3 .chart-close {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid rgba(184, 156, 255, 0.35);
+  background: transparent;
+  color: #d3c2ff;
+  font-size: 16px;
+}
+body.d3 .canvases svg { height: 230px; }
+/* 一屏版式：画布垂直居中，控件贴底 */
+body.d1 .stage {
+  display: flex;
+  flex-direction: column;
+}
+body.d1 .stage > svg {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 12px 0;
+}
+body.d1 .stage .transport { margin-top: auto; }
+/* 下拉参数标签单独一行 */
+body.matrix #params .param:not(:has(input[type="range"])) {
+  display: block;
+}
+body.matrix #params .param:not(:has(input[type="range"])) label {
+  margin: 0 0 3px;
+}
+body.matrix #params .param:not(:has(input[type="range"])) select {
+  width: 100%;
+}
+/* d3 三联读数加分隔 */
+body.d3 .metrics { gap: 0; }
+body.d3 .metrics .metric { padding: 0 18px; }
+body.d3 .metrics .metric:first-child { padding-left: 2px; }
+body.d3 .metrics .metric + .metric { border-left: 1px solid var(--line); }
+body.matrix .layout { grid-template-columns: minmax(0, 1fr) 420px; }
+body.d2 .stage { display: flex; flex-direction: column; }
+body.d2 .stage > svg { flex: 1 1 auto; min-height: 0; margin: 12px 0; }
+body.d2 .stage .transport { margin-top: auto; }
+body.d3 .canvases svg { height: 300px; }
+body.d1 .page-head h1,
+body.d2 .page-head h1,
+body.d3 .page-head h1 { font-size: 44px; }
+/* 第二步选择面板浮在侧栏上，避免撑高页面 */
+body.d2 #panel-choose:not([hidden]) {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9000;
+  width: min(440px, calc(100vw - 48px));
+  max-height: min(520px, calc(100vh - 48px));
+  overflow: auto;
+  background: rgba(9, 9, 22, 0.97);
+  border: 1px solid rgba(184, 156, 255, 0.36);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+@media (max-width: 760px) {
+  body.d2 #panel-choose:not([hidden]) {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+    max-height: 62vh;
+  }
+}
+body.matrix .page-head { margin-bottom: 8px; }
+
+body.d3.chart-open .chart-peer { overflow: hidden; }
+body.d3.chart-open .chart-peer svg { overflow: hidden; }
+
+body.d3 .chart-backdrop {
+  background:
+    radial-gradient(80% 90% at 50% 40%, rgba(20, 16, 40, 0.6), transparent 70%),
+    rgba(3, 2, 10, 0.985);
+}
+@media (max-width: 900px) {
+  body.matrix .layout { grid-template-columns: 1fr; }
+  body.matrix .side,
+  body.d3 .side { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  body.matrix .side,
+  body.d3 .side { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body.d3 .canvases { grid-template-columns: 1fr; }
+  body.d3 .canvases svg { height: 220px; }
+}
+@media (max-width: 640px) {
+  body.d3 .metrics { flex-wrap: wrap; gap: 4px 16px; }
+  body.d3 .metrics .metric { flex: 1 1 45%; padding: 0; border-left: 0; }
+}
+/* d2 侧栏：参数与校验并排，步骤说明占整行 */
+body.d2 .side > * { order: 0; }
+body.d2 #panel-step { order: 2; grid-column: 1 / -1; }
+body.d2 .side > *:nth-child(3) { order: 1; }
+body.d2 .side > .card:nth-child(2) { grid-column: 1 / -1; order: 2; }
+body.d2 .side > .card:nth-child(4) { order: 1; }
+/* 移动端只保留首页与当前难点，避免导航换行 */
+@media (max-width: 640px) {
+  body.matrix .topbar a[href^="d"] { display: none; }
+  body.matrix .page-head .subtitle { text-wrap: balance; }
+}
+body.d2 #panel-choose:not([hidden]) { background: #0a0916; }
+/* 结语：左侧文案 + 右侧 DNA 双螺旋，参考 Lower 的冷紫/青蓝 */
+body.matrix .ending-screen .ending {
+  width: min(1080px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  column-gap: 48px;
+  padding: 56px 52px 42px;
+  overflow: hidden;
+}
+body.matrix .ending-screen .ending-inner { grid-column: 1; grid-row: 1; max-width: none; }
+body.matrix .ending-screen .ending-visual {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 430px;
+  border-left: 1px solid rgba(184, 156, 255, 0.2);
+  background:
+    radial-gradient(80% 60% at 70% 30%, rgba(143, 227, 255, 0.1), transparent 65%),
+    radial-gradient(90% 70% at 30% 75%, rgba(184, 156, 255, 0.14), transparent 65%);
+  overflow: hidden;
+}
+body.matrix .ending-screen .ending-visual::before {
+  content: "03";
+  position: absolute;
+  right: -8px;
+  top: 10px;
+  z-index: 0;
+  color: rgba(184, 156, 255, 0.1);
+  font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  font-size: 142px;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  pointer-events: none;
+}
+body.matrix .ending-dna {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+body.matrix .ending-dna-label {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2;
+  color: rgba(167, 163, 196, 0.6);
+  font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+body.matrix .ending-screen .ending h2 { max-width: 18ch; font-size: clamp(30px, 3.4vw, 46px); }
+body.matrix .ending-screen .ending-mark { display: none; }
+@media (max-width: 900px) {
+  body.matrix .ending-screen .ending { display: block; width: min(680px, 100%); }
+  body.matrix .ending-screen .ending-visual { display: none; }
+}
+body.matrix .ending-screen .ending h2 { max-width: none; }
+body.matrix .ending-close:focus-visible { outline: 1px solid #8fe3ff; outline-offset: 2px; box-shadow: none; }
+@media (max-width: 900px) {
+  body.matrix .ending-screen .ending h2 { font-size: 34px; line-height: 1.3; }
+}
+@media (max-width: 900px) {
+  body.matrix .ending-screen .ending h2 { font-size: 30px; }
+}
+body.matrix .ending-close:focus-visible { outline: none; border-color: #8fe3ff; }
+@media (max-width: 900px) {
+  body.matrix .ending-screen .ending h2 { font-size: 28px; letter-spacing: 0; }
+}
+@media (max-width: 900px) {
+  body.matrix .ending-screen .ending { padding: 40px 24px 30px; }
+}
+/* 选项与导航文字加粗一档，避免宋体细笔画发虚 */
+body.matrix .topbar a,
+body.matrix .topbar .crumb,
+body.matrix .card-link h2,
+body.matrix .card-link .go,
+body.matrix .card-link .type,
+body.matrix .page-nav a,
+body.matrix .page-nav button,
+body.matrix .ending-actions a,
+body.matrix .ending-open,
+body.matrix .site-footer a {
+  font-weight: 600;
+}
+body.matrix .card-link p,
+body.matrix .card-link span,
+body.matrix .site-footer {
+  font-weight: 500;
+}
+body.matrix .page-head .subtitle { max-width: none; }
+body.matrix .ending-screen .ending-meta {
+  justify-content: flex-start;
+  color: #b8b0cc;
+  font-weight: 500;
+}
+/* 幕布拉开：加速、轻微旋转放大，配合玻璃碎片与星芒 */
+body.matrix .stage-panel {
+  transition: transform 0.92s cubic-bezier(0.86, 0, 0.07, 1), filter 0.5s ease;
+}
+body.matrix .stage-intro.is-open .stage-panel-left {
+  transform: translateX(-108%) scale(1.08) rotate(-1.3deg);
+  filter: brightness(0.82) blur(1px);
+}
+body.matrix .stage-intro.is-open .stage-panel-right {
+  transform: translateX(108%) scale(1.08) rotate(1.3deg);
+  filter: brightness(0.82) blur(1px);
+}
+body.matrix .stage-intro.is-open .tarot-stage {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.82);
+  filter: blur(2.5px);
+  transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.3, 0, 0.7, 0.1), filter 0.5s ease;
+}
+body.matrix .intro-warp {
+  position: absolute;
+  inset: -32%;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(0.55);
+  background:
+    repeating-conic-gradient(from 0deg at 50% 47%, rgba(143, 227, 255, 0.16) 0deg 0.7deg, transparent 0.7deg 5.4deg),
+    radial-gradient(circle at 50% 47%, rgba(184, 156, 255, 0.26), transparent 54%);
+  transition: opacity 0.5s ease, transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+body.matrix .stage-intro.is-open .intro-warp { opacity: 0.92; transform: scale(2.75); }
+body.matrix .intro-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 46%, rgba(248, 245, 255, 0.95), rgba(184, 156, 255, 0.4) 18%, transparent 44%);
+  pointer-events: none;
+}
+body.matrix .stage-intro.is-open .intro-flash {
+  animation: introFlash 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes introFlash {
+  0% { opacity: 0; transform: scale(0.25); }
+  16% { opacity: 0.88; }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+body.matrix .intro-shards {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+body.matrix .intro-shard {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    linear-gradient(138deg, rgba(238, 244, 255, 0.42), rgba(143, 227, 255, 0.16) 42%, rgba(184, 156, 255, 0.08) 70%),
+    rgba(20, 18, 40, 0.18);
+  box-shadow: 0 0 18px rgba(184, 156, 255, 0.18);
+  animation: introShardFly var(--dur, 0.8s) cubic-bezier(0.16, 0.8, 0.3, 1) var(--delay, 0s) forwards;
+  will-change: transform, opacity;
+}
+body.matrix .intro-shard:nth-child(3n) {
+  background:
+    linear-gradient(160deg, rgba(184, 156, 255, 0.4), rgba(255, 158, 210, 0.12) 55%, transparent),
+    rgba(20, 18, 40, 0.1);
+}
+@keyframes introShardFly {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(0deg) scale(1.12); }
+  12% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rot)) scale(0.32); }
+}
+/* 星芒更克制，玻璃碎片更亮更持久 */
+body.matrix .stage-intro.is-open .intro-warp {
+  opacity: 0.42;
+  transform: scale(2.15);
+  filter: blur(0.5px);
+}
+body.matrix .intro-warp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 1px, transparent 1.6px);
+  background-size: 97px 131px;
+  opacity: 0.55;
+  mask-image: radial-gradient(circle at 50% 47%, #000 0 18%, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle at 50% 47%, #000 0 18%, transparent 68%);
+}
+body.matrix .intro-shard {
+  background: linear-gradient(142deg, rgba(255, 255, 255, 0.74), rgba(143, 227, 255, 0.42) 38%, rgba(184, 156, 255, 0.2) 68%, transparent);
+  box-shadow: none;
+  animation-duration: var(--dur, 1s);
+}
+body.matrix .intro-shard:nth-child(3n) {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.6), rgba(184, 156, 255, 0.4) 45%, rgba(255, 158, 210, 0.18) 75%, transparent);
+}
+@keyframes introShardFly {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(0deg) scale(1.14); }
+  10% { opacity: 0.95; }
+  55% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rot)) scale(0.5); }
+}
+/* 星门收束：粒子更密，末段淡出接入页面 */
+body.matrix .intro-warp::after {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(143, 227, 255, 0.6) 0 0.8px, transparent 1.5px);
+  background-size: 61px 79px, 113px 97px;
+  opacity: 0.7;
+}
+body.matrix .stage-intro.is-open {
+  animation: introDismiss 0.85s 0.5s ease-in forwards;
+}
+@keyframes introDismiss {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+/* 启幕期间不显示任何正文，避免转场前内容提前出现 */
+html.intro-active body > *:not(.stage-intro) { visibility: hidden; }
+body.matrix .stage-intro.is-open { animation: none; }
+body.matrix .intro-blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #04060c;
+  opacity: 0;
+  pointer-events: none;
+}
+body.matrix .stage-intro.is-open .intro-blackout {
+  animation: introBlackout 0.5s 0.85s ease-in forwards;
+}
+@keyframes introBlackout {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+/* 玻璃碎片改为带高光描边的 SVG 棱片，并加裂纹、火花与镜头光斑 */
+body.matrix svg.intro-shard {
+  display: block;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 5px rgba(170, 220, 255, 0.38));
+  transform-origin: center;
+}
+body.matrix .intro-cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+  overflow: visible;
+}
+body.matrix .intro-flare {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  z-index: 8;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+body.matrix .intro-flare i {
+  position: absolute;
+  display: block;
+  transform: translate(-50%, -50%) scaleX(0.25);
+  border-radius: 999px;
+}
+body.matrix .intro-flare i:first-child {
+  left: 0;
+  top: 0;
+  width: 94vw;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(143, 227, 255, 0.7), transparent);
+  filter: blur(0.4px);
+}
+body.matrix .intro-flare i:last-child {
+  left: 0;
+  top: 0;
+  width: 48vw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 156, 255, 0.7), transparent);
+  transform: translate(-50%, -50%) rotate(90deg) scaleY(0.25);
+}
+body.matrix .stage-intro.is-open .intro-flare {
+  animation: introFlare 0.9s 0.05s cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
+}
+@keyframes introFlare {
+  0% { opacity: 0; transform: scaleX(0.2); }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; transform: scaleX(1.65); }
+}
+body.matrix .intro-spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f2fbff;
+  box-shadow: 0 0 8px rgba(143, 227, 255, 0.9);
+  opacity: 0;
+  animation: introSpark var(--dur, 0.8s) cubic-bezier(0.16, 0.8, 0.3, 1) var(--delay, 0s) forwards;
+}
+@keyframes introSpark {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  16% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(0.15); }
+}
+body.matrix .intro-flash::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 92vw;
+  height: 2px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(143, 227, 255, 0.75), transparent);
+  filter: blur(0.5px);
+  pointer-events: none;
+}
+body.matrix svg.intro-shard {
+  mix-blend-mode: screen;
+  filter:
+    drop-shadow(0 0 6px rgba(127, 247, 255, 0.6))
+    drop-shadow(0 0 16px rgba(255, 138, 223, 0.42))
+    drop-shadow(0 0 32px rgba(255, 211, 122, 0.28));
+}
+body.matrix .intro-flash::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(127, 247, 255, 0.85), rgba(255, 138, 223, 0.7), rgba(255, 224, 138, 0.6), transparent);
+}
+body.matrix .intro-shards {
+  animation: introHue 3.6s linear infinite;
+}
+@keyframes introHue {
+  to { filter: hue-rotate(360deg); }
+}
+body.matrix svg.intro-shard {
+  filter:
+    drop-shadow(0 0 2px rgba(255, 255, 255, 0.8))
+    drop-shadow(0 0 8px rgba(127, 247, 255, 0.85))
+    drop-shadow(0 0 20px rgba(255, 90, 217, 0.6))
+    drop-shadow(0 0 42px rgba(255, 207, 61, 0.42));
+}
+/* 只调整「点击翻牌启幕」六个字：更大、更亮的灰白动态字幕 */
+body.matrix .tarot-hint {
+  margin: 2px 0 0;
+  font-size: 20px;
+  letter-spacing: 0.2em;
+  color: transparent;
+  background: linear-gradient(100deg, #8f90a4 0%, #eef1f7 32%, #ffffff 50%, #b6b8c8 68%, #8f90a4 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: hintSheen 3.2s linear infinite;
+  text-shadow: 0 0 20px rgba(184, 156, 255, 0.25);
+}
+@keyframes hintSheen {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+@media (max-width: 640px) {
+  body.matrix .tarot-hint { font-size: 17px; }
+}
+/* 「点击翻牌启幕」只做清晰可读的灰白字 */
+body.matrix .tarot-hint {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #f3f5fb;
+  -webkit-text-fill-color: #f3f5fb;
+  background: none;
+  animation: none;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.75),
+    0 0 16px rgba(184, 156, 255, 0.45);
+}
+@media (max-width: 640px) {
+  body.matrix .tarot-hint { font-size: 18px; }
+}
+
+/* ===== P0 试改：画布下状态带、单列侧栏、首页不对称卡片 ===== */
+body.d1 .stage-meta,
+body.d2 .stage-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding: 7px 12px 4px;
+  border-top: 1px solid rgba(184, 156, 255, 0.16);
+}
+
+body.d1 .stage > svg,
+body.d2 .stage > svg {
+  flex: 1;
+  min-height: 0;
+}
+
+body.d1 .meta-row,
+body.d2 .meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+body.d1 .meta-label,
+body.d2 .meta-label {
+  margin: 0;
+  flex: none;
+  font: 600 14px/1.2 "Songti SC", "STSong", "SimSun", "宋体", serif;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+body.d1 #panel-interval {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.d1 #panel-interval li {
+  padding: 1px 6px;
+  border: 1px solid transparent;
+  color: var(--sub);
+  font: 14px/1.45 "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  white-space: nowrap;
+}
+
+body.d1 #panel-interval li.now {
+  border-color: rgba(184, 156, 255, 0.4);
+  background: rgba(184, 156, 255, 0.12);
+  color: var(--accent-strong);
+}
+
+body.d1 .candidates-line {
+  margin: 0;
+  color: var(--sub);
+  font: 14px/1.45 "Songti SC", "STSong", "SimSun", "宋体", serif;
+  white-space: nowrap;
+}
+
+body.d1 .candidates-line b {
+  color: var(--accent-strong);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+body.d1 .meta-row .hint {
+  margin: 0;
+  color: var(--sub);
+  font: 14px/1.5 "Songti SC", "STSong", "SimSun", "宋体", serif;
+}
+
+body.d2 #panel-check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font: 14px/1.5 "Songti SC", "STSong", "SimSun", "宋体", serif;
+  color: var(--sub);
+}
+
+body.d2 #panel-check p {
+  margin: 0;
+}
+
+body.d2 #panel-check p.bad {
+  color: #ffb4c8;
+}
+
+body.d1 .side,
+body.d2 .side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+body.d1 .side .card,
+body.d2 .side .card {
+  flex: 0 0 auto;
+}
+
+body.d1 #panel-step,
+body.d2 #panel-step {
+  font-weight: 400;
+}
+
+body.home .cards {
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 18px;
+}
+
+body.home .card-link {
+  position: relative;
+  padding-bottom: 100px;
+}
+
+body.home .card-link:first-child {
+  padding-bottom: 116px;
+}
+
+body.home .card-link h2 {
+  max-width: calc(100% - 110px);
+}
+
+body.home .card-link:first-child h2 {
+  max-width: calc(100% - 150px);
+}
+
+body.home .card-link p {
+  font-weight: 400;
+  max-width: calc(100% - 120px);
+}
+
+body.home .card-link:first-child p {
+  max-width: calc(100% - 160px);
+}
+
+body.home .card-art {
+  position: absolute;
+  right: 16px;
+  bottom: 42px;
+  width: 112px;
+  height: 88px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+body.home .card-link:first-child .card-art {
+  width: 150px;
+  height: 104px;
+  right: 24px;
+  bottom: 46px;
+}
+
+body.home .card-art svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+body.home .card-art .e {
+  stroke: rgba(167, 163, 196, 0.4);
+  stroke-width: 1;
+}
+
+body.home .card-art .e.hot {
+  stroke: var(--path);
+  stroke-width: 1.4;
+}
+
+body.home .card-art .n {
+  fill: rgba(9, 9, 20, 0.92);
+  stroke: #948cab;
+  stroke-width: 1.4;
+}
+
+body.home .card-art .n.hot {
+  fill: rgba(184, 156, 255, 0.14);
+  stroke: var(--accent);
+}
+
+body.home .card-art .n.target {
+  stroke: var(--new);
+  stroke-dasharray: 3 2;
+}
+
+@media (max-width: 900px) {
+  body.home .cards { grid-template-columns: 1fr; }
+  body.home .card-art { display: none; }
+  body.home .card-link h2,
+  body.home .card-link p { max-width: none; }
+}
+
+/* P0 修正：隐藏但仍供脚本读取的步骤列表 */
+body.d2 #panel-steps[hidden] { display: none !important; }
+
+/* 首页文字只让首卡避让迷你树，其余卡保持满宽 */
+body.home .card-link h2,
+body.home .card-link p { max-width: none; }
+body.home .card-link:first-child h2 { max-width: calc(100% - 150px); }
+body.home .card-link:first-child p { max-width: calc(100% - 160px); }
+
+/* 去掉旧编号水印，给迷你树让位 */
+body.home .card-link::before { content: none; }
+
+/* P0 修正二：首页旧编号水印彻底隐藏，首卡文字不再被迷你树挤窄 */
+body.matrix.home .cards .card-link::before { content: none; }
+body.home .card-link h2 { max-width: none; }
+body.home .card-link p { max-width: none; }
+
+/* P0 修正三 */
+body.matrix.home .cards .card-link:nth-child(1)::before,
+body.matrix.home .cards .card-link:nth-child(2)::before,
+body.matrix.home .cards .card-link:nth-child(3)::before { content: none; }
+body.home .card-link:first-child h2,
+body.home .card-link:first-child p { max-width: none; }
+
+/* d3 完成前不显示出口 */
+body.d3 .page-nav a[hidden] { display: none !important; }
+
+/* d3 末步结论卡压缩，避免第 20 步把页面撑出 900 */
+body.d3 #conclusion-card { padding: 9px 11px; }
+body.d3 #conclusion-card h2 { font-size: 14px; margin-bottom: 3px; }
+body.d3 #panel-conclusion { font-size: 14px; line-height: 1.55; }
+/* 末步页高微调：902 -> 900 */
+body.d3 #conclusion-card { padding: 8px 11px; }
+
+/* 透明玻璃：去掉彩色渐变与色相循环，只留清透的冰白棱边 */
+body.matrix .intro-shards { animation: none !important; }
+body.matrix .intro-shard { background: transparent !important; box-shadow: none !important; }
+body.matrix svg.intro-shard {
+  filter:
+    brightness(1.16)
+    drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 10px rgba(201, 244, 255, 0.5)) !important;
+}
+body.matrix .intro-cracks {
+  filter: drop-shadow(0 0 3px rgba(210, 248, 255, 0.55));
+}
+
+/* Vue 3 集成：模板挂载前隐藏 mustache，避免闪烁 */
+[v-cloak] { display: none !important; }
+
+/* 首页页脚的框架说明 */
+.site-footer .tech-note {
+  margin-left: auto;
+  color: var(--muted, #8a8b99);
+  font-size: 13px;
+  letter-spacing: .02em;
+}
+
+/* 2026-12-09 性能与观感：转场降负、玻璃更透更亮、全站宋体 */
+body.matrix .aurora { animation: none !important; }
+body.matrix .stage-panel {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: transform 0.82s cubic-bezier(0.22, 0.8, 0.18, 1) !important;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+body.matrix .stage-intro.is-open .stage-panel-left,
+body.matrix .stage-intro.is-open .stage-panel-right {
+  filter: none !important;
+}
+body.matrix .stage-intro.is-open .tarot-stage { filter: none !important; }
+body.matrix .tarot-card,
+body.matrix .tarot-face { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* 玻璃：减少每个 SVG 的滤镜层，整组统一提亮，内部更透、棱边更白 */
+body.matrix .intro-shards {
+  mix-blend-mode: screen;
+  filter: brightness(1.3) contrast(1.06) drop-shadow(0 0 9px rgba(205, 246, 255, 0.5)) !important;
+  will-change: filter;
+}
+body.matrix svg.intro-shard {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  will-change: transform, opacity;
+}
+body.matrix .intro-cracks { filter: drop-shadow(0 0 2px rgba(230, 252, 255, 0.6)) !important; }
+
+/* 用户要求：所有可见文字统一宋体 */
+html, body, body * , body *::before, body *::after {
+  font-family: "宋体", "SimSun", "Songti SC", "STSong", "STSongti", serif !important;
+}
+body.matrix .intro-shards { filter: brightness(1.24) contrast(1.04) drop-shadow(0 0 8px rgba(205, 246, 255, 0.46)) !important; }
+/* 宋体字宽变大后，顶部导航需要重新留出间距 */
+body.matrix .topbar { gap: 18px; }
+body.matrix .topbar a { margin: 0; }
+/* 转场去重：不再同时跑 View Transition + 页面入场 + 卡片入场三层动画 */
+@view-transition { navigation: none; }
+body.matrix .wrap { animation: page-enter 240ms ease-out both; }
+body.matrix .cards > *,
+body.matrix .layout > * { animation: card-rise 300ms ease-out both; }
+body.matrix .cards > *:nth-child(2),
+body.matrix .layout > *:nth-child(2) { animation-delay: 35ms; }
+body.matrix .cards > *:nth-child(3) { animation-delay: 70ms; }
+/* 转场性能：去掉覆盖全屏的动态 filter，玻璃亮度靠白色棱边与 screen 混合 */
+body.matrix .intro-shards { filter: none !important; }
+/* 玻璃碎片保持高亮更久，补足去掉滤镜后的亮度 */
+@keyframes introShardFly {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(0deg) scale(1.14); }
+  10% { opacity: 0.96; }
+  58% { opacity: 0.84; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rot)) scale(0.5); }
+}
