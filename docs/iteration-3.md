@@ -2,7 +2,7 @@
 
 > 第 15—16 周围绕「收尾、展示、交付」推进：三个难点的交互和测试在第 14 周已完成，本轮补上了 Vue 3 状态层接入、一套可切换的展示视觉、启幕转场与离线数据、D3 对照演示，以及 `finalProj/` 结项目录、报告和演示视频。
 >
-> 项目成果网站首页：**https://echo33550336.github.io/web-frontend-bst/finalProj/**
+> 项目成果网站首页：**http://202.112.195.45/space/202511691815/finalProj/**
 > 仓库：https://gitee.com/AzureHyu/web-frontend-bst （GitHub Pages 镜像：https://github.com/echo33550336/web-frontend-bst）
 
 ## 1. 本迭代目标与完成情况
@@ -75,8 +75,9 @@ finalProj/
 
 ## 5. 部署与访问
 
-- 线上地址：https://echo33550336.github.io/web-frontend-bst/finalProj/
-- 发布方式：`master` 推送到 GitHub `echo33550336/web-frontend-bst`，GitHub Pages 从仓库根目录发布；`finalProj/` 随仓库一起发布。
+- 个人网站空间地址：http://202.112.195.45/space/202511691815/finalProj/
+- 备份地址：https://echo33550336.github.io/web-frontend-bst/finalProj/
+- 发布方式：`finalProj/` 已通过 FTP 上传到个人网站空间根目录；同时 `master` 推送到 GitHub `echo33550336/web-frontend-bst`，GitHub Pages 作为备份在线。
 - 根跳转页 `index.html` 仍进入 `src/index.html`；`matrix/` 展示版与 `week15frame/` 对照 demo 也一起在线。
 - 本地预览：`npm run serve`，然后打开 `http://localhost:8000/src/index.html` 或 `http://localhost:8000/finalProj/`。
 - Gitee 仓库仅作为代码镜像，不提供 Pages。
