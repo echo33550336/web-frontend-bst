@@ -13,7 +13,7 @@
 | 真实接入框架，而不是只在 README 里写 Vue | 达成：首页卡片/进度/开始按钮、d1 的参数面板由 Vue 3 组件驱动；算法、树布局与 SVG 绘制保留原生 JS，并在 `finalProj/` 与 `matrix/` 中都接上 |
 | 展示视觉（对照稿） | 达成：`matrix/` 的冷紫玻璃 + 宋体视觉；启幕包含翻牌、冰白透明玻璃棱片、星芒、裂纹与 Web Audio 音效；不在 `finalProj/` 的正式版中，作为展示版保留 |
 | 教师机无服务器演示 | 达成：`finalProj/src` 与 `week15frame` 都能直接双击打开；数据由 `data/bundle.js` 同步加载，无 `fetch` CORS 问题 |
-| 部署与交付 | 达成：`finalProj/` 包含 `src`、`data`、`docs`（期末报告与演示脚本）与跳转首页；GitHub Pages 发布后访问 `/web-frontend-bst/finalProj/` |
+| 部署与交付 | 达成：`finalProj/` 包含 `src`、`data`、`docs`（期末报告与演示脚本）与跳转首页；已上传个人网站空间 `/space/202511691815/finalProj/`，GitHub Pages 作为备份 |
 | 结项文档与演示视频 | 达成：本报告；`docs/迭代3成果演示.mp4`（3 分钟内） |
 
 ## 2. 本迭代主要改动
@@ -76,6 +76,8 @@ finalProj/
 ## 5. 部署与访问
 
 - 个人网站空间地址：http://202.112.195.45/space/202511691815/finalProj/
+- 报告网页版（个人站点可直接打开）：http://202.112.195.45/space/202511691815/finalProj/docs/iteration-3.html
+- 视频网页版（内嵌播放）：http://202.112.195.45/space/202511691815/finalProj/docs/video.html
 - 备份地址：https://echo33550336.github.io/web-frontend-bst/finalProj/
 - 发布方式：`finalProj/` 已通过 FTP 上传到个人网站空间根目录；同时 `master` 推送到 GitHub `echo33550336/web-frontend-bst`，GitHub Pages 作为备份在线。
 - 根跳转页 `index.html` 仍进入 `src/index.html`；`matrix/` 展示版与 `week15frame/` 对照 demo 也一起在线。
@@ -85,6 +87,7 @@ finalProj/
 ## 6. 演示视频
 
 - 文件：`docs/迭代3成果演示.mp4`（结项站内副本：`finalProj/docs/迭代3成果演示.mp4`）
+- 在线播放（个人站点 HTML 内嵌版）：http://202.112.195.45/space/202511691815/finalProj/docs/video.html
 - 时长：2 分 17 秒（实测 2:16.64，不超过 3 分钟）
 - 内容：项目介绍 → 首页三路径 → d1 插入路径 → d2 双孩子删除与 A/B/C 判定 → d3 树退化对比 → Vue 结构 → 离线/部署与收尾。
 - 图文脚本：`docs/演示脚本.md`。
