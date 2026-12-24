@@ -2,7 +2,7 @@
 
 > 第 15—16 周围绕「收尾、展示、交付」推进：三个难点的交互和测试在第 14 周已完成，本轮补上了 Vue 3 状态层接入、一套可切换的展示视觉、启幕转场与离线数据、D3 对照演示，以及 `finalProj/` 结项目录、报告和演示视频。
 >
-> 项目成果网站首页：**http://202.112.195.45/space/202511691815/index.html**
+> 项目成果网站首页：**http://202.112.195.45/space/202511691815/index.html**（原作业索引页顶部新增结项项目介绍与入口，原网页内容保留）
 > 仓库：https://gitee.com/AzureHyu/web-frontend-bst （GitHub Pages 镜像：https://github.com/echo33550336/web-frontend-bst）
 
 ## 1. 本迭代目标与完成情况
@@ -13,7 +13,7 @@
 | 真实接入框架，而不是只在 README 里写 Vue | 达成：首页卡片/进度/开始按钮、d1 的参数面板由 Vue 3 组件驱动；算法、树布局与 SVG 绘制保留原生 JS，并在 `finalProj/` 与 `matrix/` 中都接上 |
 | 展示视觉（对照稿） | 达成：`matrix/` 的冷紫玻璃 + 宋体视觉；启幕包含翻牌、冰白透明玻璃棱片、星芒、裂纹与 Web Audio 音效；不在 `finalProj/` 的正式版中，作为展示版保留 |
 | 教师机无服务器演示 | 达成：`finalProj/src` 与 `week15frame` 都能直接双击打开；数据由 `data/bundle.js` 同步加载，无 `fetch` CORS 问题 |
-| 部署与交付 | 达成：`finalProj/` 包含 `src`、`data`、`docs`（期末报告与演示脚本）与跳转首页；个人网站根入口 `/space/202511691815/index.html` 直接展示项目前端，原作业索引备份为 `/index-original.html`；GitHub Pages 作为备份 |
+| 部署与交付 | 达成：`finalProj/` 包含 `src`、`data`、`docs`（期末报告与演示脚本）与跳转首页；个人网站根 `index.html` 保留原作业索引并在顶部新增结项项目介绍与入口，点击进入 `finalProj/`；GitHub Pages 作为备份 |
 | 结项文档与演示视频 | 达成：本报告；`docs/迭代3成果演示.mp4`（3 分钟内） |
 
 ## 2. 本迭代主要改动
@@ -75,13 +75,13 @@ finalProj/
 
 ## 5. 部署与访问
 
-- 个人网站根入口：http://202.112.195.45/space/202511691815/index.html（直接展示项目前端；原作业索引备份为 http://202.112.195.45/space/202511691815/index-original.html）
-- 项目目录：http://202.112.195.45/space/202511691815/finalProj/
+- 个人网站根入口：http://202.112.195.45/space/202511691815/index.html（原作业索引内容保留，顶部新增“本学期结项项目”介绍与“进入结项项目前端”入口）
+- 项目前端地址：http://202.112.195.45/space/202511691815/finalProj/
 - 报告网页版（个人站点可直接打开）：http://202.112.195.45/space/202511691815/finalProj/docs/iteration-3.html
 - 视频网页版（内嵌播放）：http://202.112.195.45/space/202511691815/finalProj/docs/video.html
 - 备份地址：https://echo33550336.github.io/web-frontend-bst/finalProj/
-- 发布方式：`finalProj/` 已通过 FTP 上传到个人网站空间根目录；根 `index.html` 使用 `finalProj/src/` 作为资源基路径，页面本体与 `finalProj/src/index.html` 相同；同时 `master` 推送到 GitHub `echo33550336/web-frontend-bst`，GitHub Pages 作为备份在线。
-- 页面内链接 `d1.html`、`d2.html`、`d3.html` 从 `finalProj/src/` 解析；`matrix/` 展示版与 `week15frame/` 对照 demo 也一起在线。
+- 发布方式：`finalProj/` 已通过 FTP 上传到个人网站空间根目录；根 `index.html` 恢复为原作业索引页并新增结项项目入口；同时 `master` 推送到 GitHub `echo33550336/web-frontend-bst`，GitHub Pages 作为备份在线。
+- 结项项目三个难点的页面链接从 `finalProj/src/` 进入；`matrix/` 展示版与 `week15frame/` 对照 demo 也一起在线。
 - 本地预览：`npm run serve`，然后打开 `http://localhost:8000/src/index.html` 或 `http://localhost:8000/finalProj/`。
 - Gitee 仓库仅作为代码镜像，不提供 Pages。
 
